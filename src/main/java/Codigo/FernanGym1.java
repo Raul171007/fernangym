@@ -6,25 +6,26 @@ import java.util.Scanner;
 //git commit -m "" -> Nombrar el commit
 
 public class FernanGym1 {
+
+    public static String userAdmin = "Admin";
+    public static String passAdmin = "Admin";
+
+    public static String userEntrenador = "Entrenador";
+    public static String passEntrenador = "Entrenador";
+
+    public static String userSocio1 = "Socio1";
+    public static String passSocio1 = "Socio1";
+
+    public static String userSocio2 = "Socio2";
+    public static String passSocio2 = "Socio2";
+
     static void main() {
         Scanner s = new Scanner(System.in);
 
-        String userAdmin = "Admin";
-        String passAdmin = "Admin";
-
-        String userEntrenador = "Entrenador";
-        String passEntrenador = "Entrenador";
-
-        String userSocio1 = "Socio1";
-        String passSocio1 = "Socio1";
-
-        String userSocio2 = "Socio2";
-        String passSocio2 = "Socio2";
+        int validacion = 0;
 
         String userEntrada = "";
         String passEntrada = "";
-
-        int validacion = 0;
 
         do {
             System.out.println("Introduzca su usuario: ");
