@@ -1,9 +1,9 @@
 package Codigo;
 
-import java.util.Scanner;
-
 //git add . -> Añadir cambios
 //git commit -m "" -> Nombrar el commit
+
+import java.util.Scanner;
 
 public class FernanGym1 {
 
@@ -84,7 +84,7 @@ public class FernanGym1 {
             if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
                 System.out.println("\nBienvenido Admin.");
                 validacion = 1000;
-            } else if (userEntrada.equals(userEntrenador) && passEntrada.equals(passEntrenador)){
+            } else if (userEntrada.equals(userEntrenador) && passEntrada.equals(passEntrenador)) {
                 System.out.println("\nBienvenido Entrenador.");
                 validacion = 100;
             } else if (userEntrada.equals(userSocio1) && passEntrada.equals(passSocio1)) {
@@ -134,16 +134,16 @@ public class FernanGym1 {
                                     System.out.println("3. Salir");
                                     menuCarteraSocio1 = s.nextInt();
 
-                                    switch (menuCarteraSocio1){
+                                    switch (menuCarteraSocio1) {
                                         case 1 -> {
                                             System.out.println("¿Cuánto quiere añadir?");
                                             int aniadir = s.nextInt();
-                                            saldoSocio1+=aniadir;
+                                            saldoSocio1 += aniadir;
                                         }
                                         case 2 -> {
                                             System.out.println("¿Cuánto quiere retirar?");
                                             int retirar = s.nextInt();
-                                            saldoSocio1-=retirar;
+                                            saldoSocio1 -= retirar;
                                         }
                                         case 3 -> {
 
@@ -170,7 +170,7 @@ public class FernanGym1 {
                                             System.out.println("Escribe el correo de tu amigo: ");
                                             String correoAmigo = s.next();
 
-                                            amigosSocio1+=correoAmigo + "\n" ;
+                                            amigosSocio1 += correoAmigo + "\n";
                                         }
                                         case 3 -> {
 
@@ -196,7 +196,7 @@ public class FernanGym1 {
                 }
             }
 
-        }while (validacion == -1 && intentos>0);
+        } while (validacion == -1 && intentos > 0);
 
         if (intentos == 0) {
             System.out.println("Te has quedado sin intentos.");
@@ -204,3 +204,4 @@ public class FernanGym1 {
 
     }
 }
+
