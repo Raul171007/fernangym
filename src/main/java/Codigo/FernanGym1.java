@@ -253,6 +253,8 @@ public class FernanGym1 {
 
                 }
 
+
+                // Comentario menuSocio
                 case 2 -> {
                     int menuSocio = 0;
                     do {
