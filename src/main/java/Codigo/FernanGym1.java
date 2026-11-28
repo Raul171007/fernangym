@@ -19,7 +19,120 @@ public class FernanGym1 {
     public static String userSocio2 = "Socio2";
     public static String passSocio2 = "Socio2";
 
-    static void main() {
+    // funciones
+
+    public static int iniciarSesion(String userEntrada, String passEntrada) {
+        if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
+            System.out.println("\nBienvenido Admin.");
+            return 1000;
+        } else if (userEntrada.equals(userEntrenador) && passEntrada.equals(passEntrenador)) {
+            System.out.println("\nBienvenido Entrenador.");
+            return 100;
+        } else if (userEntrada.equals(userSocio1) && passEntrada.equals(passSocio1)) {
+            System.out.println("\nBienvenido Socio.");
+            return 1;
+        } else if (userEntrada.equals(userSocio2) && passEntrada.equals(passSocio2)) {
+            System.out.println("\nBienvenido Socio.");
+            return 2;
+        }
+        return -1;
+    }
+
+    public static void mostrarMenuSocio(float saldo) {
+        System.out.println("Saldo: " + saldo);
+        System.out.println("---Menú---");
+        System.out.println("1. Mis clases");
+        System.out.println("2. Clases");
+        System.out.println("3. Cartera digital");
+        System.out.println("4. Invita a un amigo");
+        System.out.println("5. Configuración");
+        System.out.println("6. Cerrar sesión");
+    }
+
+    public static void mostrarMisClases(String c1, String c2, String c3) {
+        System.out.println("---Mis clases---");
+        System.out.println("Seleccione una clase para cancelar la inscripcion");
+        System.out.println("1. " + c1);
+        System.out.println("2. " + c2);
+        System.out.println("3. " + c3);
+    }
+
+    public static void mostrarCatalogoClases(
+            String n1, String cat1, String f1, int af1, int ins1, int p1,
+            String n2, String cat2, String f2, int af2, int ins2, int p2,
+            String n3, String cat3, String f3, int af3, int ins3, int p3) {
+        System.out.println("---Clases---");
+        System.out.println("¿A cuál te quieres inscribir?");
+        System.out.println("\n1. " + n1 + " (" + cat1 + ")\nFecha: " + f1 + "\nAforo: " + af1 + "\nInscritos: " + ins1 + "\nPrecio Común: " + p1);
+        System.out.println("\n2. " + n2 + " (" + cat2 + ")\nFecha: " + f2 + "\nAforo: " + af2 + "\nInscritos: " + ins2 + "\nPrecio Común: " + p2);
+        System.out.println("\n3. " + n3 + " (" + cat3 + ")\nFecha: " + f3 + "\nAforo: " + af3 + "\nInscritos: " + ins3 + "\nPrecio Común: " + p3);
+        System.out.println("4. Salir");
+    }
+
+    public static boolean puedeInscribirse(String c1, String c2, String c3, float saldo, int precio) {
+        boolean tieneHueco = c1.equals("") || c2.equals("") || c3.equals("");
+        return tieneHueco && saldo >= precio;
+    }
+
+    public static float gestionarCartera(float saldoActual, Scanner s) {
+        int menuCartera = 0;
+        do {
+            System.out.println("Saldo: " + saldoActual);
+            System.out.println("1. Añadir saldo");
+            System.out.println("2. Retirar saldo");
+            System.out.println("3. Salir");
+            menuCartera = s.nextInt();
+
+            switch (menuCartera) {
+                case 1 -> {
+                    System.out.println("¿Cuánto quiere añadir?");
+                    int aniadir = s.nextInt();
+                    saldoActual += aniadir;
+                }
+                case 2 -> {
+                    System.out.println("¿Cuánto quiere retirar?");
+                    int retirar = s.nextInt();
+                    saldoActual -= retirar;
+                }
+                case 3 -> {
+
+                }
+                default -> System.out.println("Número no válido");
+            }
+        } while (menuCartera != 3);
+
+        return saldoActual;
+    }
+
+    public static String gestionarAmigos(String amigosActuales, Scanner s) {
+        int menuAmigo = 0;
+        do {
+            System.out.println("---Amigos---");
+            System.out.println("1. Ver amigos");
+            System.out.println("2. Añadir amigo");
+            System.out.println("3. Salir");
+            menuAmigo = s.nextInt();
+
+            switch (menuAmigo) {
+                case 1 -> {
+                    System.out.println(amigosActuales);
+                }
+                case 2 -> {
+                    System.out.println("Escribe el correo de tu amigo: ");
+                    String correoAmigo = s.next();
+                    amigosActuales += correoAmigo + "\n";
+                }
+                case 3 -> {
+
+                }
+                default -> System.out.println("Número no válido");
+            }
+        } while (menuAmigo != 3);
+
+        return amigosActuales;
+    }
+
+    public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
 
         int validacion = -1;
@@ -80,7 +193,6 @@ public class FernanGym1 {
         String nombreClase2Socio2 = "";
         String nombreClase3Socio2 = "";
 
-
         String userEntrada = "";
         String passEntrada = "";
 
@@ -90,19 +202,9 @@ public class FernanGym1 {
             System.out.println("Introduzca su contraseña: ");
             passEntrada = s.next();
 
-            if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
-                System.out.println("\nBienvenido Admin.");
-                validacion = 1000;
-            } else if (userEntrada.equals(userEntrenador) && passEntrada.equals(passEntrenador)) {
-                System.out.println("\nBienvenido Entrenador.");
-                validacion = 100;
-            } else if (userEntrada.equals(userSocio1) && passEntrada.equals(passSocio1)) {
-                System.out.println("\nBienvenido Socio.");
-                validacion = 1;
-            } else if (userEntrada.equals(userSocio2) && passEntrada.equals(passSocio2)) {
-                System.out.println("\nBienvenido Socio.");
-                validacion = 2;
-            } else {
+            validacion = iniciarSesion(userEntrada, passEntrada);
+
+            if (validacion == -1) {
                 System.out.println("\nUsuario y/o contraseña incorrectos, inténtelo de nuevo.\n");
                 intentos--;
             }
@@ -111,65 +213,59 @@ public class FernanGym1 {
                 case 1 -> {
                     int menuSocio = 0;
                     do {
-                        System.out.println("Saldo: " + saldoSocio1);
-                        System.out.println("---Menú---");
-                        System.out.println("1. Mis clases");
-                        System.out.println("2. Clases");
-                        System.out.println("3. Cartera digital");
-                        System.out.println("4. Invita a un amigo");
-                        System.out.println("5. Configuración");
-                        System.out.println("6. Cerrar sesión");
+                        mostrarMenuSocio(saldoSocio1);
                         menuSocio = s.nextInt();
 
                         switch (menuSocio) {
                             case 1 -> {
-                                System.out.println("---Mis clases---");
-                                System.out.println("Seleccione una clase para cancelar la inscripcion");
-                                System.out.println("1. " + nombreClase1Socio1);
-                                System.out.println("2. " + nombreClase2Socio1);
-                                System.out.println("3. " + nombreClase3Socio1);
+                                mostrarMisClases(nombreClase1Socio1, nombreClase2Socio1, nombreClase3Socio1);
                             }
                             case 2 -> {
                                 int menuClasesSocio1 = 0;
                                 do {
-                                    System.out.println("---Clases---");
-                                    System.out.println("¿A cuál te quieres inscribir?");
-                                    System.out.println("\n1. " + nombreClase1 + " (" + categoriaClase1 + ")\nFecha: " + fechaClase1 + "\nAforo: " + aforoClase1 + "\nInscritos: " + inscritosClase1 + "\nPrecio Común: " + precioPlazasComunesC1/* + "\nPrecio VIP: " + precioPlazasVipC1*/);
-                                    System.out.println("\n2. " + nombreClase2 + " (" + categoriaClase2 + ")\nFecha: " + fechaClase2 + "\nAforo: " + aforoClase2 + "\nInscritos: " + inscritosClase2 + "\nPrecio Común: " + precioPlazasComunesC2/* + "\nPrecio VIP: " + precioPlazasVipC2*/);
-                                    System.out.println("\n3. " + nombreClase3 + " (" + categoriaClase3 + ")\nFecha: " + fechaClase3 + "\nAforo: " + aforoClase3 + "\nInscritos: " + inscritosClase3 + "\nPrecio Común: " + precioPlazasComunesC3/* + "\nPrecio VIP: " + precioPlazasVipC3*/);
-                                    System.out.println("4. Salir");
+                                    mostrarCatalogoClases(
+                                            nombreClase1, categoriaClase1, fechaClase1, aforoClase1, inscritosClase1, precioPlazasComunesC1,
+                                            nombreClase2, categoriaClase2, fechaClase2, aforoClase2, inscritosClase2, precioPlazasComunesC2,
+                                            nombreClase3, categoriaClase3, fechaClase3, aforoClase3, inscritosClase3, precioPlazasComunesC3
+                                    );
                                     menuClasesSocio1 = s.nextInt();
 
                                     switch (menuClasesSocio1) {
                                         case 1 -> {
-                                            if (nombreClase1Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC1) {
-                                                nombreClase1Socio1 = nombreClase1;
-                                            } else if (nombreClase2Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC1){
-                                                nombreClase2Socio1 = nombreClase1;
-                                            } else if (nombreClase3Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC1){
-                                                nombreClase3Socio1 = nombreClase1;
+                                            if (puedeInscribirse(nombreClase1Socio1, nombreClase2Socio1, nombreClase3Socio1, saldoSocio1, precioPlazasComunesC1)) {
+                                                if (nombreClase1Socio1.equals("")) {
+                                                    nombreClase1Socio1 = nombreClase1;
+                                                } else if (nombreClase2Socio1.equals("")) {
+                                                    nombreClase2Socio1 = nombreClase1;
+                                                } else if (nombreClase3Socio1.equals("")) {
+                                                    nombreClase3Socio1 = nombreClase1;
+                                                }
                                             } else {
                                                 System.out.println("Todas sus clases están completas o no tiene saldo.");
                                             }
                                         }
                                         case 2 -> {
-                                            if (nombreClase1Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC2) {
-                                                nombreClase1Socio1 = nombreClase2;
-                                            } else if (nombreClase2Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC2){
-                                                nombreClase2Socio1 = nombreClase2;
-                                            } else if (nombreClase3Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC2){
-                                                nombreClase3Socio1 = nombreClase2;
+                                            if (puedeInscribirse(nombreClase1Socio1, nombreClase2Socio1, nombreClase3Socio1, saldoSocio1, precioPlazasComunesC2)) {
+                                                if (nombreClase1Socio1.equals("")) {
+                                                    nombreClase1Socio1 = nombreClase2;
+                                                } else if (nombreClase2Socio1.equals("")) {
+                                                    nombreClase2Socio1 = nombreClase2;
+                                                } else if (nombreClase3Socio1.equals("")) {
+                                                    nombreClase3Socio1 = nombreClase2;
+                                                }
                                             } else {
                                                 System.out.println("Todas sus clases están completas o no tiene saldo.");
                                             }
                                         }
                                         case 3 -> {
-                                            if (nombreClase1Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC3) {
-                                                nombreClase1Socio1 = nombreClase3;
-                                            } else if (nombreClase2Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC3){
-                                                nombreClase2Socio1 = nombreClase3;
-                                            } else if (nombreClase3Socio1.equals("") && saldoSocio1 >= precioPlazasComunesC3){
-                                                nombreClase3Socio1 = nombreClase3;
+                                            if (puedeInscribirse(nombreClase1Socio1, nombreClase2Socio1, nombreClase3Socio1, saldoSocio1, precioPlazasComunesC3)) {
+                                                if (nombreClase1Socio1.equals("")) {
+                                                    nombreClase1Socio1 = nombreClase3;
+                                                } else if (nombreClase2Socio1.equals("")) {
+                                                    nombreClase2Socio1 = nombreClase3;
+                                                } else if (nombreClase3Socio1.equals("")) {
+                                                    nombreClase3Socio1 = nombreClase3;
+                                                }
                                             } else {
                                                 System.out.println("Todas sus clases están completas o no tiene saldo.");
                                             }
@@ -182,58 +278,10 @@ public class FernanGym1 {
                                 } while (menuClasesSocio1 != 4);
                             }
                             case 3 -> {
-                                int menuCarteraSocio1 = 0;
-                                do {
-                                    System.out.println("Saldo: " + saldoSocio1);
-                                    System.out.println("1. Añadir saldo");
-                                    System.out.println("2. Retirar saldo");
-                                    System.out.println("3. Salir");
-                                    menuCarteraSocio1 = s.nextInt();
-
-                                    switch (menuCarteraSocio1) {
-                                        case 1 -> {
-                                            System.out.println("¿Cuánto quiere añadir?");
-                                            int aniadir = s.nextInt();
-                                            saldoSocio1 += aniadir;
-                                        }
-                                        case 2 -> {
-                                            System.out.println("¿Cuánto quiere retirar?");
-                                            int retirar = s.nextInt();
-                                            saldoSocio1 -= retirar;
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuCarteraSocio1 != 3);
-
+                                saldoSocio1 = gestionarCartera(saldoSocio1, s);
                             }
                             case 4 -> {
-                                int menuAmigoSocio1 = 0;
-                                do {
-                                    System.out.println("---Amigos---");
-                                    System.out.println("1. Ver amigos");
-                                    System.out.println("2. Añadir amigo");
-                                    System.out.println("3. Salir");
-                                    menuAmigoSocio1 = s.nextInt();
-
-                                    switch (menuAmigoSocio1) {
-                                        case 1 -> {
-                                            System.out.println(amigosSocio1);
-                                        }
-                                        case 2 -> {
-                                            System.out.println("Escribe el correo de tu amigo: ");
-                                            String correoAmigo = s.next();
-
-                                            amigosSocio1 += correoAmigo + "\n";
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuAmigoSocio1 != 3);
+                                amigosSocio1 = gestionarAmigos(amigosSocio1, s);
                             }
                             case 5 -> {
                                 System.out.println("---Configuración---");
@@ -249,74 +297,65 @@ public class FernanGym1 {
                         }
 
                     } while (menuSocio != 6);
-
-
                 }
-
 
                 // Comentario menuSocio
                 case 2 -> {
                     int menuSocio = 0;
                     do {
-                        System.out.println("Saldo: " + saldoSocio2);
-                        System.out.println("---Menú---");
-                        System.out.println("1. Mis clases");
-                        System.out.println("2. Clases");
-                        System.out.println("3. Cartera digital");
-                        System.out.println("4. Invita a un amigo");
-                        System.out.println("5. Configuración");
-                        System.out.println("6. Cerrar sesión");
+                        mostrarMenuSocio(saldoSocio2);
                         menuSocio = s.nextInt();
 
                         switch (menuSocio) {
                             case 1 -> {
-                                System.out.println("---Mis clases---");
-                                System.out.println("Seleccione una clase para cancelar la inscripcion");
-                                System.out.println("1. " + nombreClase1Socio2);
-                                System.out.println("2. " + nombreClase2Socio2);
-                                System.out.println("3. " + nombreClase3Socio2);
+                                mostrarMisClases(nombreClase1Socio2, nombreClase2Socio2, nombreClase3Socio2);
                             }
                             case 2 -> {
                                 int menuClasesSocio2 = 0;
                                 do {
-                                    System.out.println("---Clases---");
-                                    System.out.println("¿A cuál te quieres inscribir?");
-                                    System.out.println("\n1. " + nombreClase1 + " (" + categoriaClase1 + ")\nFecha: " + fechaClase1 + "\nAforo: " + aforoClase1 + "\nInscritos: " + inscritosClase1 + "\nPrecio: " + precioPlazasComunesC1/* + "\nPrecio VIP: " + precioPlazasVipC1*/);
-                                    System.out.println("\n2. " + nombreClase2 + " (" + categoriaClase2 + ")\nFecha: " + fechaClase2 + "\nAforo: " + aforoClase2 + "\nInscritos: " + inscritosClase2 + "\nPrecio: " + precioPlazasComunesC2/* + "\nPrecio VIP: " + precioPlazasVipC2*/);
-                                    System.out.println("\n3. " + nombreClase3 + " (" + categoriaClase3 + ")\nFecha: " + fechaClase3 + "\nAforo: " + aforoClase3 + "\nInscritos: " + inscritosClase3 + "\nPrecio: " + precioPlazasComunesC3/* + "\nPrecio VIP: " + precioPlazasVipC3*/);
-                                    System.out.println("4. Salir");
+                                    mostrarCatalogoClases(
+                                            nombreClase1, categoriaClase1, fechaClase1, aforoClase1, inscritosClase1, precioPlazasComunesC1,
+                                            nombreClase2, categoriaClase2, fechaClase2, aforoClase2, inscritosClase2, precioPlazasComunesC2,
+                                            nombreClase3, categoriaClase3, fechaClase3, aforoClase3, inscritosClase3, precioPlazasComunesC3
+                                    );
                                     menuClasesSocio2 = s.nextInt();
 
                                     switch (menuClasesSocio2) {
                                         case 1 -> {
-                                            if (nombreClase1Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC1) {
-                                                nombreClase1Socio2 = nombreClase1;
-                                            } else if (nombreClase2Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC1){
-                                                nombreClase2Socio2 = nombreClase1;
-                                            } else if (nombreClase3Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC1){
-                                                nombreClase3Socio2 = nombreClase1;
+                                            if (puedeInscribirse(nombreClase1Socio2, nombreClase2Socio2, nombreClase3Socio2, saldoSocio2, precioPlazasComunesC1)) {
+                                                if (nombreClase1Socio2.equals("")) {
+                                                    nombreClase1Socio2 = nombreClase1;
+                                                } else if (nombreClase2Socio2.equals("")) {
+                                                    nombreClase2Socio2 = nombreClase1;
+                                                } else if (nombreClase3Socio2.equals("")) {
+                                                    nombreClase3Socio2 = nombreClase1;
+                                                }
                                             } else {
                                                 System.out.println("Todas sus clases están completas o no tiene saldo.");
                                             }
                                         }
                                         case 2 -> {
-                                            if (nombreClase1Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC2) {
-                                                nombreClase1Socio2 = nombreClase2;
-                                            } else if (nombreClase2Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC2){
-                                                nombreClase2Socio2 = nombreClase2;
-                                            } else if (nombreClase3Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC2){
-                                                nombreClase3Socio2 = nombreClase2;
+                                            if (puedeInscribirse(nombreClase1Socio2, nombreClase2Socio2, nombreClase3Socio2, saldoSocio2, precioPlazasComunesC2)) {
+                                                if (nombreClase1Socio2.equals("")) {
+                                                    nombreClase1Socio2 = nombreClase2;
+                                                } else if (nombreClase2Socio2.equals("")) {
+                                                    nombreClase2Socio2 = nombreClase2;
+                                                } else if (nombreClase3Socio2.equals("")) {
+                                                    nombreClase3Socio2 = nombreClase2;
+                                                }
                                             } else {
                                                 System.out.println("Todas sus clases están completas o no tiene saldo.");
                                             }
                                         }
                                         case 3 -> {
-                                            if (nombreClase1Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC3) {
-                                                nombreClase1Socio2 = nombreClase3;
-                                            } else if (nombreClase2Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC3){
-                                                nombreClase2Socio2 = nombreClase3;
-                                            } else if (nombreClase3Socio2.equals("") && saldoSocio2 >= precioPlazasComunesC3){
-                                                nombreClase3Socio2 = nombreClase3;
+                                            if (puedeInscribirse(nombreClase1Socio2, nombreClase2Socio2, nombreClase3Socio2, saldoSocio2, precioPlazasComunesC3)) {
+                                                if (nombreClase1Socio2.equals("")) {
+                                                    nombreClase1Socio2 = nombreClase3;
+                                                } else if (nombreClase2Socio2.equals("")) {
+                                                    nombreClase2Socio2 = nombreClase3;
+                                                } else if (nombreClase3Socio2.equals("")) {
+                                                    nombreClase3Socio2 = nombreClase3;
+                                                }
                                             } else {
                                                 System.out.println("Todas sus clases están completas o no tiene saldo.");
                                             }
@@ -329,58 +368,10 @@ public class FernanGym1 {
                                 } while (menuClasesSocio2 != 4);
                             }
                             case 3 -> {
-                                int menuCarteraSocio2 = 0;
-                                do {
-                                    System.out.println("Saldo: " + saldoSocio2);
-                                    System.out.println("1. Añadir saldo");
-                                    System.out.println("2. Retirar saldo");
-                                    System.out.println("3. Salir");
-                                    menuCarteraSocio2 = s.nextInt();
-
-                                    switch (menuCarteraSocio2) {
-                                        case 1 -> {
-                                            System.out.println("¿Cuánto quiere añadir?");
-                                            int aniadir = s.nextInt();
-                                            saldoSocio2 += aniadir;
-                                        }
-                                        case 2 -> {
-                                            System.out.println("¿Cuánto quiere retirar?");
-                                            int retirar = s.nextInt();
-                                            saldoSocio2 -= retirar;
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuCarteraSocio2 != 3);
-
+                                saldoSocio2 = gestionarCartera(saldoSocio2, s);
                             }
                             case 4 -> {
-                                int menuAmigoSocio2 = 0;
-                                do {
-                                    System.out.println("---Amigos---");
-                                    System.out.println("1. Ver amigos");
-                                    System.out.println("2. Añadir amigo");
-                                    System.out.println("3. Salir");
-                                    menuAmigoSocio2 = s.nextInt();
-
-                                    switch (menuAmigoSocio2) {
-                                        case 1 -> {
-                                            System.out.println(amigosSocio2);
-                                        }
-                                        case 2 -> {
-                                            System.out.println("Escribe el correo de tu amigo: ");
-                                            String correoAmigo = s.next();
-
-                                            amigosSocio2 += correoAmigo + "\n";
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuAmigoSocio2 != 3);
+                                amigosSocio2 = gestionarAmigos(amigosSocio2, s);
                             }
                             case 5 -> {
                                 System.out.println("---Configuración---");
@@ -408,4 +399,3 @@ public class FernanGym1 {
         }
     }
 }
-
