@@ -19,6 +19,120 @@ public class FernanGym1 {
     public static String userSocio2 = "Socio2";
     public static String passSocio2 = "Socio2";
 
+    // funciones
+    public static int validarLogin(String userEntrada, String passEntrada) {
+        if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
+            System.out.println("\nBienvenido Admin.");
+            return 1000;
+        } else if (userEntrada.equals(userEntrenador) && passEntrada.equals(passEntrenador)) {
+            System.out.println("\nBienvenido Entrenador.");
+            return 100;
+        } else if (userEntrada.equals(userSocio1) && passEntrada.equals(passSocio1)) {
+            System.out.println("\nBienvenido Socio.");
+            return 1;
+        } else if (userEntrada.equals(userSocio2) && passEntrada.equals(passSocio2)) {
+            System.out.println("\nBienvenido Socio.");
+            return 2;
+        } else {
+            System.out.println("\nUsuario y/o contraseña incorrectos, inténtelo de nuevo.\n");
+            return -1;
+        }
+    }
+
+    public static void mostrarMenuPrincipalSocio(float saldo) {
+        System.out.println("Saldo: " + saldo);
+        System.out.println("---Menú---");
+        System.out.println("1. Mis clases");
+        System.out.println("2. Clases");
+        System.out.println("3. Cartera digital");
+        System.out.println("4. Invita a un amigo");
+        System.out.println("5. Configuración");
+        System.out.println("6. Cerrar sesión");
+    }
+
+    public static void mostrarMisClases(String c1, String c2, String c3) {
+        System.out.println("---Mis clases---");
+        System.out.println("Seleccione una clase para cancelar la inscripcion");
+        System.out.println("1. " + c1);
+        System.out.println("2. " + c2);
+        System.out.println("3. " + c3);
+    }
+
+    public static float gestionarCartera(float saldo, Scanner s) {
+        int menuCartera = 0;
+        do {
+            System.out.println("Saldo: " + saldo);
+            System.out.println("1. Añadir saldo");
+            System.out.println("2. Retirar saldo");
+            System.out.println("3. Salir");
+            menuCartera = s.nextInt();
+
+            switch (menuCartera) {
+                case 1 -> {
+                    System.out.println("¿Cuánto quiere añadir?");
+                    int aniadir = s.nextInt();
+                    saldo += aniadir;
+                }
+                case 2 -> {
+                    System.out.println("¿Cuánto quiere retirar?");
+                    int retirar = s.nextInt();
+                    saldo -= retirar;
+                }
+                case 3 -> {
+
+                }
+                default -> System.out.println("Número no válido");
+            }
+        } while (menuCartera != 3);
+        return saldo;
+    }
+
+    public static String gestionarAmigos(String amigos, Scanner s) {
+        int menuAmigo = 0;
+        do {
+            System.out.println("---Amigos---");
+            System.out.println("1. Ver amigos");
+            System.out.println("2. Añadir amigo");
+            System.out.println("3. Salir");
+            menuAmigo = s.nextInt();
+
+            switch (menuAmigo) {
+                case 1 -> {
+                    System.out.println(amigos);
+                }
+                case 2 -> {
+                    System.out.println("Escribe el correo de tu amigo: ");
+                    String correoAmigo = s.next();
+
+                    amigos += correoAmigo + "\n";
+                }
+                case 3 -> {
+
+                }
+                default -> System.out.println("Número no válido");
+            }
+        } while (menuAmigo != 3);
+        return amigos;
+    }
+
+    public static void mostrarMenuPrincipalEntrenador(float saldo) {
+        System.out.println("Saldo: " + saldo);
+        System.out.println("---Menú---");
+        System.out.println("1. Mis clases");
+        System.out.println("2. Cartera digital");
+        System.out.println("3. Configuración");
+        System.out.println("4. Cerrar sesión");
+    }
+
+    public static void mostrarClasesDetalladas(
+            String n1, String cat1, String f1, String h1, int sala1, int af1, int pc1, int pv1, float ppc1, float ppv1,
+            String n2, String cat2, String f2, String h2, int sala2, int af2, int pc2, int pv2, float ppc2, float ppv2,
+            String n3, String cat3, String f3, String h3, int sala3, int af3, int pc3, int pv3, float ppc3, float ppv3) {
+        System.out.println("\n1. " + n1 + " (" + cat1 + ")\nFecha: " + f1 + "\nHora: " + h1 + "\nSala: " + sala1 + "\nAforo: " + af1 + "\nPlazas comunes: " + pc1 + "\nPlazas VIP: " + pv1 + "\nPrecio Común: " + ppc1 + "\nPrecio VIP: " + ppv1);
+        System.out.println("\n2. " + n2 + " (" + cat2 + ")\nFecha: " + f2 + "\nHora: " + h2 + "\nSala: " + sala2 + "\nAforo: " + af2 + "\nPlazas comunes: " + pc2 + "\nPlazas VIP: " + pv2 + "\nPrecio Común: " + ppc2 + "\nPrecio VIP: " + ppv2);
+        System.out.println("\n3. " + n3 + " (" + cat3 + ")\nFecha: " + f3 + "\nHora: " + h3 + "\nSala: " + sala3 + "\nAforo: " + af3 + "\nPlazas comunes: " + pc3 + "\nPlazas VIP: " + pv3 + "\nPrecio Común: " + ppc3 + "\nPrecio VIP: " + ppv3);
+    }
+
     static void main() {
         Scanner s = new Scanner(System.in);
 
@@ -99,20 +213,8 @@ public class FernanGym1 {
             System.out.println("Introduzca su contraseña: ");
             passEntrada = s.next();
 
-            if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
-                System.out.println("\nBienvenido Admin.");
-                validacion = 1000;
-            } else if (userEntrada.equals(userEntrenador) && passEntrada.equals(passEntrenador)) {
-                System.out.println("\nBienvenido Entrenador.");
-                validacion = 100;
-            } else if (userEntrada.equals(userSocio1) && passEntrada.equals(passSocio1)) {
-                System.out.println("\nBienvenido Socio.");
-                validacion = 1;
-            } else if (userEntrada.equals(userSocio2) && passEntrada.equals(passSocio2)) {
-                System.out.println("\nBienvenido Socio.");
-                validacion = 2;
-            } else {
-                System.out.println("\nUsuario y/o contraseña incorrectos, inténtelo de nuevo.\n");
+            validacion = validarLogin(userEntrada, passEntrada);
+            if (validacion == -1) {
                 intentos--;
             }
 
@@ -120,23 +222,12 @@ public class FernanGym1 {
                 case 1 -> {
                     int menuSocio = 0;
                     do {
-                        System.out.println("Saldo: " + saldoSocio1);
-                        System.out.println("---Menú---");
-                        System.out.println("1. Mis clases");
-                        System.out.println("2. Clases");
-                        System.out.println("3. Cartera digital");
-                        System.out.println("4. Invita a un amigo");
-                        System.out.println("5. Configuración");
-                        System.out.println("6. Cerrar sesión");
+                        mostrarMenuPrincipalSocio(saldoSocio1);
                         menuSocio = s.nextInt();
 
                         switch (menuSocio) {
                             case 1 -> {
-                                System.out.println("---Mis clases---");
-                                System.out.println("Seleccione una clase para cancelar la inscripcion");
-                                System.out.println("1. " + nombreClase1Socio1);
-                                System.out.println("2. " + nombreClase2Socio1);
-                                System.out.println("3. " + nombreClase3Socio1);
+                                mostrarMisClases(nombreClase1Socio1, nombreClase2Socio1, nombreClase3Socio1);
                                 int cancelarClaseSocio1 = s.nextInt();
 
                                 switch (cancelarClaseSocio1){
@@ -152,9 +243,10 @@ public class FernanGym1 {
                                 do {
                                     System.out.println("---Clases---");
                                     System.out.println("¿A cuál te quieres inscribir?");
-                                    System.out.println("\n1. " + nombreClase1 + " (" + categoriaClase1 + ")\nFecha: " + fechaClase1 + "\nHora: " + horaClase1 + "\nSala: " + salaClase1 +  "\nAforo: " + aforoClase1 + "\nPlazas comunes: " + plazasComunesC1 + "\nPlazas VIP: " + plazasVipC1 + "\nPrecio Común: " + precioPlazasComunesC1 + "\nPrecio VIP: " + precioPlazasVipC1);
-                                    System.out.println("\n2. " + nombreClase2 + " (" + categoriaClase2 + ")\nFecha: " + fechaClase2 + "\nHora: " + horaClase2 + "\nSala: " + salaClase2 +  "\nAforo: " + aforoClase2 + "\nPlazas comunes: " + plazasComunesC2 + "\nPlazas VIP: " + plazasVipC2 + "\nPrecio Común: " + precioPlazasComunesC2 + "\nPrecio VIP: " + precioPlazasVipC2);
-                                    System.out.println("\n3. " + nombreClase3 + " (" + categoriaClase3 + ")\nFecha: " + fechaClase3 + "\nHora: " + horaClase3 + "\nSala: " + salaClase3 +  "\nAforo: " + aforoClase3 + "\nPlazas comunes: " + plazasComunesC3 + "\nPlazas VIP: " + plazasVipC3 + "\nPrecio Común: " + precioPlazasComunesC3 + "\nPrecio VIP: " + precioPlazasVipC3);
+                                    mostrarClasesDetalladas(
+                                            nombreClase1, categoriaClase1, fechaClase1, horaClase1, salaClase1, aforoClase1, plazasComunesC1, plazasVipC1, precioPlazasComunesC1, precioPlazasVipC1,
+                                            nombreClase2, categoriaClase2, fechaClase2, horaClase2, salaClase2, aforoClase2, plazasComunesC2, plazasVipC2, precioPlazasComunesC2, precioPlazasVipC2,
+                                            nombreClase3, categoriaClase3, fechaClase3, horaClase3, salaClase3, aforoClase3, plazasComunesC3, plazasVipC3, precioPlazasComunesC3, precioPlazasVipC3);
                                     System.out.println("4. Salir");
                                     menuClasesSocio1 = s.nextInt();
 
@@ -227,58 +319,10 @@ public class FernanGym1 {
                                 } while (menuClasesSocio1 != 4);
                             }
                             case 3 -> {
-                                int menuCarteraSocio1 = 0;
-                                do {
-                                    System.out.println("Saldo: " + saldoSocio1);
-                                    System.out.println("1. Añadir saldo");
-                                    System.out.println("2. Retirar saldo");
-                                    System.out.println("3. Salir");
-                                    menuCarteraSocio1 = s.nextInt();
-
-                                    switch (menuCarteraSocio1) {
-                                        case 1 -> {
-                                            System.out.println("¿Cuánto quiere añadir?");
-                                            int aniadir = s.nextInt();
-                                            saldoSocio1 += aniadir;
-                                        }
-                                        case 2 -> {
-                                            System.out.println("¿Cuánto quiere retirar?");
-                                            int retirar = s.nextInt();
-                                            saldoSocio1 -= retirar;
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuCarteraSocio1 != 3);
-
+                                saldoSocio1 = gestionarCartera(saldoSocio1, s);
                             }
                             case 4 -> {
-                                int menuAmigoSocio1 = 0;
-                                do {
-                                    System.out.println("---Amigos---");
-                                    System.out.println("1. Ver amigos");
-                                    System.out.println("2. Añadir amigo");
-                                    System.out.println("3. Salir");
-                                    menuAmigoSocio1 = s.nextInt();
-
-                                    switch (menuAmigoSocio1) {
-                                        case 1 -> {
-                                            System.out.println(amigosSocio1);
-                                        }
-                                        case 2 -> {
-                                            System.out.println("Escribe el correo de tu amigo: ");
-                                            String correoAmigo = s.next();
-
-                                            amigosSocio1 += correoAmigo + "\n";
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuAmigoSocio1 != 3);
+                                amigosSocio1 = gestionarAmigos(amigosSocio1, s);
                             }
                             case 5 -> {
                                 System.out.println("---Configuración---");
@@ -303,23 +347,12 @@ public class FernanGym1 {
                 case 2 -> {
                     int menuSocio = 0;
                     do {
-                        System.out.println("Saldo: " + saldoSocio2);
-                        System.out.println("---Menú---");
-                        System.out.println("1. Mis clases");
-                        System.out.println("2. Clases");
-                        System.out.println("3. Cartera digital");
-                        System.out.println("4. Invita a un amigo");
-                        System.out.println("5. Configuración");
-                        System.out.println("6. Cerrar sesión");
+                        mostrarMenuPrincipalSocio(saldoSocio2);
                         menuSocio = s.nextInt();
 
                         switch (menuSocio) {
                             case 1 -> {
-                                System.out.println("---Mis clases---");
-                                System.out.println("Seleccione una clase para cancelar la inscripcion");
-                                System.out.println("1. " + nombreClase1Socio2);
-                                System.out.println("2. " + nombreClase2Socio2);
-                                System.out.println("3. " + nombreClase3Socio2);
+                                mostrarMisClases(nombreClase1Socio2, nombreClase2Socio2, nombreClase3Socio2);
                                 int cancelarClaseSocio2 = s.nextInt();
 
                                 switch (cancelarClaseSocio2){
@@ -409,58 +442,10 @@ public class FernanGym1 {
                                 } while (menuClasesSocio2 != 4);
                             }
                             case 3 -> {
-                                int menuCarteraSocio2 = 0;
-                                do {
-                                    System.out.println("Saldo: " + saldoSocio2);
-                                    System.out.println("1. Añadir saldo");
-                                    System.out.println("2. Retirar saldo");
-                                    System.out.println("3. Salir");
-                                    menuCarteraSocio2 = s.nextInt();
-
-                                    switch (menuCarteraSocio2) {
-                                        case 1 -> {
-                                            System.out.println("¿Cuánto quiere añadir?");
-                                            int aniadir = s.nextInt();
-                                            saldoSocio2 += aniadir;
-                                        }
-                                        case 2 -> {
-                                            System.out.println("¿Cuánto quiere retirar?");
-                                            int retirar = s.nextInt();
-                                            saldoSocio2 -= retirar;
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuCarteraSocio2 != 3);
-
+                                saldoSocio2 = gestionarCartera(saldoSocio2, s);
                             }
                             case 4 -> {
-                                int menuAmigoSocio2 = 0;
-                                do {
-                                    System.out.println("---Amigos---");
-                                    System.out.println("1. Ver amigos");
-                                    System.out.println("2. Añadir amigo");
-                                    System.out.println("3. Salir");
-                                    menuAmigoSocio2 = s.nextInt();
-
-                                    switch (menuAmigoSocio2) {
-                                        case 1 -> {
-                                            System.out.println(amigosSocio2);
-                                        }
-                                        case 2 -> {
-                                            System.out.println("Escribe el correo de tu amigo: ");
-                                            String correoAmigo = s.next();
-
-                                            amigosSocio2 += correoAmigo + "\n";
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuAmigoSocio2 != 3);
+                                amigosSocio2 = gestionarAmigos(amigosSocio2, s);
                             }
                             case 5 -> {
                                 System.out.println("---Configuración---");
@@ -481,12 +466,7 @@ public class FernanGym1 {
                 case 100 -> {
                     int menuEntrenador = 0;
                     do {
-                        System.out.println("Saldo: " + saldoEntrenador);
-                        System.out.println("---Menú---");
-                        System.out.println("1. Mis clases");
-                        System.out.println("2. Cartera digital");
-                        System.out.println("3. Configuración");
-                        System.out.println("4. Cerrar sesión");
+                        mostrarMenuPrincipalEntrenador(saldoEntrenador);
                         menuEntrenador = s.nextInt();
 
                         switch (menuEntrenador) {
@@ -495,9 +475,10 @@ public class FernanGym1 {
                                 do{
                                     System.out.println("---Mis clases---");
                                     System.out.println("Selecciona una clase para modificarla o eliminarla, si el hueco está vacío podras añadir una clase en ese lugar: ");
-                                    System.out.println("\n1. " + nombreClase1 + " (" + categoriaClase1 + ")\nFecha: " + fechaClase1 + "\nHora: " + horaClase1 + "\nSala: " + salaClase1 +  "\nAforo: " + aforoClase1 + "\nPlazas comunes: " + plazasComunesC1 + "\nPlazas VIP: " + plazasVipC1 + "\nPrecio Común: " + precioPlazasComunesC1 + "\nPrecio VIP: " + precioPlazasVipC1);
-                                    System.out.println("\n2. " + nombreClase2 + " (" + categoriaClase2 + ")\nFecha: " + fechaClase2 + "\nHora: " + horaClase2 + "\nSala: " + salaClase2 +  "\nAforo: " + aforoClase2 + "\nPlazas comunes: " + plazasComunesC2 + "\nPlazas VIP: " + plazasVipC2 + "\nPrecio Común: " + precioPlazasComunesC2 + "\nPrecio VIP: " + precioPlazasVipC2);
-                                    System.out.println("\n3. " + nombreClase3 + " (" + categoriaClase3 + ")\nFecha: " + fechaClase3 + "\nHora: " + horaClase3 + "\nSala: " + salaClase3 +  "\nAforo: " + aforoClase3 + "\nPlazas comunes: " + plazasComunesC3 + "\nPlazas VIP: " + plazasVipC3 + "\nPrecio Común: " + precioPlazasComunesC3 + "\nPrecio VIP: " + precioPlazasVipC3);
+                                    mostrarClasesDetalladas(
+                                            nombreClase1, categoriaClase1, fechaClase1, horaClase1, salaClase1, aforoClase1, plazasComunesC1, plazasVipC1, precioPlazasComunesC1, precioPlazasVipC1,
+                                            nombreClase2, categoriaClase2, fechaClase2, horaClase2, salaClase2, aforoClase2, plazasComunesC2, plazasVipC2, precioPlazasComunesC2, precioPlazasVipC2,
+                                            nombreClase3, categoriaClase3, fechaClase3, horaClase3, salaClase3, aforoClase3, plazasComunesC3, plazasVipC3, precioPlazasComunesC3, precioPlazasVipC3);
                                     System.out.println("\n4.Salir");
                                     menuClasesEntrenador = s.nextInt();
 
@@ -666,31 +647,7 @@ public class FernanGym1 {
 
                             }
                             case 2 -> {
-                                int menuCarteraEntrenador = 0;
-                                do {
-                                    System.out.println("Saldo: " + saldoEntrenador);
-                                    System.out.println("1. Añadir saldo");
-                                    System.out.println("2. Retirar saldo");
-                                    System.out.println("3. Salir");
-                                    menuCarteraEntrenador = s.nextInt();
-
-                                    switch (menuCarteraEntrenador) {
-                                        case 1 -> {
-                                            System.out.println("¿Cuánto quiere añadir?");
-                                            int aniadir = s.nextInt();
-                                            saldoEntrenador += aniadir;
-                                        }
-                                        case 2 -> {
-                                            System.out.println("¿Cuánto quiere retirar?");
-                                            int retirar = s.nextInt();
-                                            saldoEntrenador -= retirar;
-                                        }
-                                        case 3 -> {
-
-                                        }
-                                        default -> System.out.println("Número no válido");
-                                    }
-                                } while (menuCarteraEntrenador != 3);
+                                saldoEntrenador = gestionarCartera(saldoEntrenador, s);
                             }
                             case 3 -> {
                                 System.out.println("---Configuración---");
@@ -718,4 +675,3 @@ public class FernanGym1 {
         }
     }
 }
-
