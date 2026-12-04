@@ -9,8 +9,8 @@ import java.util.Properties;
 
 public class EnvioGmail {
     public static void enviarConGMail(String destinatario, String asunto, String cuerpo) {
-        String remitente = "raulgomezvera8@gmail.com";
-        String clave = "gkej tade agln bmlw";
+        String remitente = "rubynjl22@gmail.com";
+        String clave = "zjvz paah srvk ufyb";
         // Propiedades de la conexión que se va a establecer con el servidor de correo SMTP
         Properties props = System.getProperties();
         props.put("mail.smtp.host", "smtp.gmail.com"); // Servidor SMTP de Google

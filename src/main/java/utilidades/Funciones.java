@@ -10,12 +10,12 @@ import java.util.Properties;
 public class Funciones {
 
     public static void enviarConGMail(String destinatario, String asunto, String cuerpo) {
-        String remitente = "rubynjl22@gmail.com";
-        String clave = "zjvzpaahsrvkufyb";
+        String remitente = "rubynjl22x@gmail.com";
+        String clave = "zjvz paah srvk ufyb";
         Properties props = System.getProperties();
         props.put("mail.smtp.host", "smtp.gmail.com");
-        props.put("mail.smtp.user", "rubynjl22@gmail.com");
-        props.put("mail.smtp.clave", "zjvzpaahsrvkufyb");
+        props.put("mail.smtp.user", remitente);
+        props.put("mail.smtp.clave", clave);
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
         props.put("mail.smtp.port", "587");
