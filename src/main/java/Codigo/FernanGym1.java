@@ -1,5 +1,7 @@
 package Codigo;
 
+import utilidades.Funciones;
+
 //git add . -> Añadir cambios
 //git commit -m "" -> Nombrar el commit
 
@@ -25,7 +27,112 @@ public class FernanGym1 {
     public static boolean bloqueadoSocio2 = false;
     public static int intentosSocio2 = 3;
 
+    // Correos electrónicos
+    public static String emailAdmin = "rubynjl22x@gmail.com";
+    public static String emailEntrenador = "rubenjimenezlendinez00@gmail.com";
+    public static String emailSocio1 = "tu_correo_socio1@gmail.com";
+    public static String emailSocio2 = "tu_correo_socio2@gmail.com";
+
     // funciones
+
+    public static boolean verificarDobleFactor(String correoDestino, Scanner s) {
+        int otpGenerado = Funciones.generarOTP();
+        String asunto = "Código de verificación - FernanGym";
+        String cuerpo = "<h2>Verificación en dos pasos</h2>"
+                + "<p>Tu código de acceso temporal (OTP) es: <strong>" + otpGenerado + "</strong></p>";
+
+        System.out.println("\nEnviando código de verificación a " + correoDestino + "...");
+        Funciones.enviarConGMail(correoDestino, asunto, cuerpo);
+
+        System.out.print("Introduce el código de 4 dígitos enviado a tu correo: ");
+        int otpUsuario = s.nextInt();
+
+        if (otpUsuario == otpGenerado) {
+            return true;
+        } else {
+            System.out.println("\nCódigo OTP incorrecto. Acceso denegado.\n");
+            return false;
+        }
+    }
+
+    public static int validarLogin(String userEntrada, String passEntrada, Scanner s) {
+        if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
+            if (verificarDobleFactor(emailAdmin, s)) {
+                System.out.println("\nBienvenido Admin.");
+                return 1000;
+            }
+            return -1;
+        } else if (userEntrada.equals(userEntrenador)) {
+            if (bloqueadoEntrenador) {
+                System.out.println("\nUsuario Entrenador bloqueado. Contacte con el administrador.\n");
+                return -2;
+            }
+            if (passEntrada.equals(passEntrenador)) {
+                if (verificarDobleFactor(emailEntrenador, s)) {
+                    intentosEntrenador = 3;
+                    System.out.println("\nBienvenido Entrenador.");
+                    return 100;
+                }
+                return -1;
+            } else {
+                intentosEntrenador--;
+                if (intentosEntrenador <= 0) {
+                    bloqueadoEntrenador = true;
+                    System.out.println("\nHas fallado 3 veces. El usuario Entrenador ha sido bloqueado.\n");
+                } else {
+                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosEntrenador + " intentos.\n");
+                }
+                return -1;
+            }
+        } else if (userEntrada.equals(userSocio1)) {
+            if (bloqueadoSocio1) {
+                System.out.println("\nUsuario Socio 1 bloqueado. Contacte con el administrador.\n");
+                return -2;
+            }
+            if (passEntrada.equals(passSocio1)) {
+                if (verificarDobleFactor(emailSocio1, s)) {
+                    intentosSocio1 = 3;
+                    System.out.println("\nBienvenido Socio.");
+                    return 1;
+                }
+                return -1;
+            } else {
+                intentosSocio1--;
+                if (intentosSocio1 <= 0) {
+                    bloqueadoSocio1 = true;
+                    System.out.println("\nHas fallado 3 veces. El usuario Socio 1 ha sido bloqueado.\n");
+                } else {
+                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosSocio1 + " intentos.\n");
+                }
+                return -1;
+            }
+        } else if (userEntrada.equals(userSocio2)) {
+            if (bloqueadoSocio2) {
+                System.out.println("\nUsuario Socio 2 bloqueado. Contacte con el administrador.\n");
+                return -2;
+            }
+            if (passEntrada.equals(passSocio2)) {
+                if (verificarDobleFactor(emailSocio2, s)) {
+                    intentosSocio2 = 3;
+                    System.out.println("\nBienvenido Socio.");
+                    return 2;
+                }
+                return -1;
+            } else {
+                intentosSocio2--;
+                if (intentosSocio2 <= 0) {
+                    bloqueadoSocio2 = true;
+                    System.out.println("\nHas fallado 3 veces. El usuario Socio 2 ha sido bloqueado.\n");
+                } else {
+                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosSocio2 + " intentos.\n");
+                }
+                return -1;
+            }
+        } else {
+            System.out.println("\nUsuario y/o contraseña incorrectos, inténtelo de nuevo.\n");
+            return -1;
+        }
+    }
     public static int validarLogin(String userEntrada, String passEntrada) {
         if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
             System.out.println("\nBienvenido Admin.");
@@ -319,7 +426,7 @@ public class FernanGym1 {
             System.out.println("Introduzca su contraseña: ");
             passEntrada = s.next();
 
-            validacion = validarLogin(userEntrada, passEntrada);
+            validacion = validarLogin(userEntrada, passEntrada, s);
 
             switch (validacion) {
                 case 1 -> {
