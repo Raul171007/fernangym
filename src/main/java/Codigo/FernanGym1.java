@@ -1,40 +1,70 @@
 package Codigo;
 
 import utilidades.Funciones;
-
-//git add . -> Añadir cambios
-//git commit -m "" -> Nombrar el commit
-
 import java.util.Scanner;
 
+/**
+ * Clase principal de la aplicación de gestión de gimnasio FernanGym.
+ * Implementa el sistema de acceso con doble factor (OTP), control de bloqueos
+ * por intentos fallidos, gestión de clases, inscripciones en plazas comunes o VIP
+ * y cartera digital para los perfiles Administrador, Entrenador y Socio.
+ *
+ * @author Raúl Gómez Vera
+ * @author Rubén Jiménez
+ * @version 2.0
+ */
 public class FernanGym1 {
 
+    /** Nombre de usuario del administrador. */
     public static String userAdmin = "Admin";
+    /** Contraseña del administrador. */
     public static String passAdmin = "Admin";
 
+    /** Nombre de usuario del entrenador. */
     public static String userEntrenador = "Entrenador";
+    /** Contraseña del entrenador. */
     public static String passEntrenador = "Entrenador";
+    /** Indica si la cuenta del entrenador se encuentra bloqueada. */
     public static boolean bloqueadoEntrenador = false;
+    /** Número de intentos de inicio de sesión restantes para el entrenador. */
     public static int intentosEntrenador = 3;
 
+    /** Nombre de usuario del primer socio. */
     public static String userSocio1 = "Socio1";
+    /** Contraseña del primer socio. */
     public static String passSocio1 = "Socio1";
+    /** Indica si la cuenta del primer socio se encuentra bloqueada. */
     public static boolean bloqueadoSocio1 = false;
+    /** Número de intentos de inicio de sesión restantes para el primer socio. */
     public static int intentosSocio1 = 3;
 
+    /** Nombre de usuario del segundo socio. */
     public static String userSocio2 = "Socio2";
+    /** Contraseña del segundo socio. */
     public static String passSocio2 = "Socio2";
+    /** Indica si la cuenta del segundo socio se encuentra bloqueada. */
     public static boolean bloqueadoSocio2 = false;
+    /** Número de intentos de inicio de sesión restantes para el segundo socio. */
     public static int intentosSocio2 = 3;
 
-    // Correos electrónicos
+    /** Correo electrónico del administrador para el envío del código OTP. */
     public static String emailAdmin = "rubynjl22x@gmail.com";
+    /** Correo electrónico del entrenador para el envío del código OTP. */
     public static String emailEntrenador = "rubenjimenezlendinez00@gmail.com";
-    public static String emailSocio1 = "tu_correo_socio1@gmail.com";
-    public static String emailSocio2 = "tu_correo_socio2@gmail.com";
+    /** Correo electrónico del socio 1 para el envío del código OTP. */
+    public static String emailSocio1 = "raulgomezvera8@gmail.com";
+    /** Correo electrónico del socio 2 para el envío del código OTP. */
+    public static String emailSocio2 = "raulgomezvera8@gmail.com";
 
-    // funciones
-
+    /**
+     * Genera un código OTP de 4 dígitos, lo envía al correo electrónico del usuario
+     * y verifica que el código introducido por consola sea correcto.
+     *
+     * @author Rubén Jiménez
+     * @param correoDestino Dirección de correo electrónico donde se enviará el código OTP.
+     * @param s             Objeto Scanner para leer la entrada del usuario por consola.
+     * @return true si el código introducido coincide con el generado; false en caso contrario.
+     */
     public static boolean verificarDobleFactor(String correoDestino, Scanner s) {
         int otpGenerado = Funciones.generarOTP();
         String asunto = "Código de verificación - FernanGym";
@@ -55,6 +85,17 @@ public class FernanGym1 {
         }
     }
 
+    /**
+     * Valida las credenciales de acceso de los usuarios del sistema, gestiona el contador
+     * de intentos fallidos, bloquea cuentas tras 3 errores y ejecuta la verificación OTP.
+     *
+     * @author Rubén Jiménez
+     * @param userEntrada Nombre de usuario introducido por consola.
+     * @param passEntrada Contraseña introducida por consola.
+     * @param s           Objeto Scanner necesario para la verificación en dos pasos.
+     * @return Código identificador del perfil (1000 Admin, 100 Entrenador, 1 Socio1, 2 Socio2),
+     *         -1 si las credenciales o el código OTP fallan, o -2 si la cuenta está bloqueada.
+     */
     public static int validarLogin(String userEntrada, String passEntrada, Scanner s) {
         if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
             if (verificarDobleFactor(emailAdmin, s)) {
@@ -133,73 +174,15 @@ public class FernanGym1 {
             return -1;
         }
     }
-    public static int validarLogin(String userEntrada, String passEntrada) {
-        if (userEntrada.equals(userAdmin) && passEntrada.equals(passAdmin)) {
-            System.out.println("\nBienvenido Admin.");
-            return 1000;
-        } else if (userEntrada.equals(userEntrenador)) {
-            if (bloqueadoEntrenador) {
-                System.out.println("\nUsuario Entrenador bloqueado. Contacte con el administrador.\n");
-                return -2;
-            }
-            if (passEntrada.equals(passEntrenador)) {
-                intentosEntrenador = 3;
-                System.out.println("\nBienvenido Entrenador.");
-                return 100;
-            } else {
-                intentosEntrenador--;
-                if (intentosEntrenador <= 0) {
-                    bloqueadoEntrenador = true;
-                    System.out.println("\nHas fallado 3 veces. El usuario Entrenador ha sido bloqueado.\n");
-                } else {
-                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosEntrenador + " intentos.\n");
-                }
-                return -1;
-            }
-        } else if (userEntrada.equals(userSocio1)) {
-            if (bloqueadoSocio1) {
-                System.out.println("\nUsuario Socio 1 bloqueado. Contacte con el administrador.\n");
-                return -2;
-            }
-            if (passEntrada.equals(passSocio1)) {
-                intentosSocio1 = 3;
-                System.out.println("\nBienvenido Socio.");
-                return 1;
-            } else {
-                intentosSocio1--;
-                if (intentosSocio1 <= 0) {
-                    bloqueadoSocio1 = true;
-                    System.out.println("\nHas fallado 3 veces. El usuario Socio 1 ha sido bloqueado.\n");
-                } else {
-                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosSocio1 + " intentos.\n");
-                }
-                return -1;
-            }
-        } else if (userEntrada.equals(userSocio2)) {
-            if (bloqueadoSocio2) {
-                System.out.println("\nUsuario Socio 2 bloqueado. Contacte con el administrador.\n");
-                return -2;
-            }
-            if (passEntrada.equals(passSocio2)) {
-                intentosSocio2 = 3;
-                System.out.println("\nBienvenido Socio.");
-                return 2;
-            } else {
-                intentosSocio2--;
-                if (intentosSocio2 <= 0) {
-                    bloqueadoSocio2 = true;
-                    System.out.println("\nHas fallado 3 veces. El usuario Socio 2 ha sido bloqueado.\n");
-                } else {
-                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosSocio2 + " intentos.\n");
-                }
-                return -1;
-            }
-        } else {
-            System.out.println("\nUsuario y/o contraseña incorrectos, inténtelo de nuevo.\n");
-            return -1;
-        }
-    }
 
+    /**
+     * Dibuja en consola un gráfico de barras proporcional al porcentaje de ocupación
+     * de una clase según sus inscritos y su aforo máximo.
+     *
+     * @author Raúl Gómez Vera
+     * @param inscritos Número de usuarios inscritos actualmente en la clase.
+     * @param aforo     Capacidad máxima de alumnos permitidos en la clase.
+     */
     public static void mostrarBarraOcupacion(int inscritos, int aforo) {
         int porcentaje = 0;
         if (aforo > 0) {
@@ -218,6 +201,12 @@ public class FernanGym1 {
         System.out.println("Ocupación: " + barra);
     }
 
+    /**
+     * Muestra por consola las opciones del menú principal del perfil Socio junto con su saldo.
+     *
+     * @author Rubén Jiménez
+     * @param saldo Saldo actual disponible en la cartera digital del socio.
+     */
     public static void mostrarMenuPrincipalSocio(float saldo) {
         System.out.println("Saldo: " + saldo);
         System.out.println("---Menú---");
@@ -229,6 +218,17 @@ public class FernanGym1 {
         System.out.println("6. Cerrar sesión");
     }
 
+    /**
+     * Muestra el listado de las clases en las que está inscrito un socio y el tipo de plaza.
+     *
+     * @author Rubén Jiménez
+     * @param c1 Nombre de la primera clase inscrita.
+     * @param t1 Tipo de plaza reservada en la primera clase (Común o VIP).
+     * @param c2 Nombre de la segunda clase inscrita.
+     * @param t2 Tipo de plaza reservada en la segunda clase (Común o VIP).
+     * @param c3 Nombre de la tercera clase inscrita.
+     * @param t3 Tipo de plaza reservada en la tercera clase (Común o VIP).
+     */
     public static void mostrarMisClases(String c1, String t1, String c2, String t2, String c3, String t3) {
         System.out.println("---Mis clases---");
         System.out.println("Seleccione una clase para cancelar la inscripcion (o 4 para salir)");
@@ -238,6 +238,14 @@ public class FernanGym1 {
         System.out.println("4. Salir");
     }
 
+    /**
+     * Gestiona el submenú de cartera digital permitiendo consultar, añadir o retirar saldo.
+     *
+     * @author Rubén Jiménez
+     * @param saldo Saldo actual del usuario antes de operar.
+     * @param s     Objeto Scanner para leer la opción elegida y la cantidad monetaria.
+     * @return El saldo actualizado tras realizar las operaciones.
+     */
     public static float gestionarCartera(float saldo, Scanner s) {
         int menuCartera = 0;
         do {
@@ -274,6 +282,14 @@ public class FernanGym1 {
         return saldo;
     }
 
+    /**
+     * Permite consultar la lista de amigos referidos por correo y añadir nuevos contactos.
+     *
+     * @author Rubén Jiménez
+     * @param amigos Cadena de texto con los correos electrónicos acumulados.
+     * @param s      Objeto Scanner para leer la opción y el correo del amigo.
+     * @return La cadena de amigos actualizada con los nuevos correos añadidos.
+     */
     public static String gestionarAmigos(String amigos, Scanner s) {
         int menuAmigo = 0;
         do {
@@ -298,6 +314,12 @@ public class FernanGym1 {
         return amigos;
     }
 
+    /**
+     * Muestra por consola el menú principal del perfil Entrenador junto con su saldo.
+     *
+     * @author Rubén Jiménez
+     * @param saldo Saldo acumulado por el entrenador.
+     */
     public static void mostrarMenuPrincipalEntrenador(float saldo) {
         System.out.println("Saldo: " + saldo);
         System.out.println("---Menú---");
@@ -307,6 +329,12 @@ public class FernanGym1 {
         System.out.println("4. Cerrar sesión");
     }
 
+    /**
+     * Muestra por consola el menú principal del perfil Administrador junto con su saldo.
+     *
+     * @author Rubén Jiménez
+     * @param saldo Saldo acumulado por el administrador en concepto de gestión.
+     */
     public static void mostrarMenuPrincipalAdmin(float saldo) {
         System.out.println("Saldo: " + saldo);
         System.out.println("---Menú---");
@@ -317,6 +345,54 @@ public class FernanGym1 {
         System.out.println("5. Cerrar sesión");
     }
 
+    /**
+     * Muestra por consola la vista detallada de las 3 clases disponibles en la plataforma,
+     * incluyendo descripción, categoría, fecha, hora, sala, barra de ocupación y precios.
+     *
+     * @author Rubén Jiménez
+     * @param n1    Nombre de la clase 1.
+     * @param desc1 Descripción de la clase 1.
+     * @param cat1  Categoría deportiva de la clase 1.
+     * @param f1    Fecha de celebración de la clase 1.
+     * @param h1    Hora de inicio de la clase 1.
+     * @param sala1 Número de sala asignada a la clase 1.
+     * @param af1   Aforo máximo de la clase 1.
+     * @param ins1  Número actual de inscritos en la clase 1.
+     * @param dpc1  Descripción de la plaza común de la clase 1.
+     * @param pc1   Plazas comunes disponibles en la clase 1.
+     * @param dpv1  Descripción de la plaza VIP de la clase 1.
+     * @param pv1   Plazas VIP disponibles en la clase 1.
+     * @param ppc1  Precio de la plaza común de la clase 1.
+     * @param ppv1  Precio de la plaza VIP de la clase 1.
+     * @param n2    Nombre de la clase 2.
+     * @param desc2 Descripción de la clase 2.
+     * @param cat2  Categoría deportiva de la clase 2.
+     * @param f2    Fecha de celebración de la clase 2.
+     * @param h2    Hora de inicio de la clase 2.
+     * @param sala2 Número de sala asignada a la clase 2.
+     * @param af2   Aforo máximo de la clase 2.
+     * @param ins2  Número actual de inscritos en la clase 2.
+     * @param dpc2  Descripción de la plaza común de la clase 2.
+     * @param pc2   Plazas comunes disponibles en la clase 2.
+     * @param dpv2  Descripción de la plaza VIP de la clase 2.
+     * @param pv2   Plazas VIP disponibles en la clase 2.
+     * @param ppc2  Precio de la plaza común de la clase 2.
+     * @param ppv2  Precio de la plaza VIP de la clase 2.
+     * @param n3    Nombre de la clase 3.
+     * @param desc3 Descripción de la clase 3.
+     * @param cat3  Categoría deportiva de la clase 3.
+     * @param f3    Fecha de celebración de la clase 3.
+     * @param h3    Hora de inicio de la clase 3.
+     * @param sala3 Número de sala asignada a la clase 3.
+     * @param af3   Aforo máximo de la clase 3.
+     * @param ins3  Número actual de inscritos en la clase 3.
+     * @param dpc3  Descripción de la plaza común de la clase 3.
+     * @param pc3   Plazas comunes disponibles en la clase 3.
+     * @param dpv3  Descripción de la plaza VIP de la clase 3.
+     * @param pv3   Plazas VIP disponibles en la clase 3.
+     * @param ppc3  Precio de la plaza común de la clase 3.
+     * @param ppv3  Precio de la plaza VIP de la clase 3.
+     */
     public static void mostrarClasesDetalladas(
             String n1, String desc1, String cat1, String f1, String h1, int sala1, int af1, int ins1, String dpc1, int pc1, String dpv1, int pv1, float ppc1, float ppv1,
             String n2, String desc2, String cat2, String f2, String h2, int sala2, int af2, int ins2, String dpc2, int pc2, String dpv2, int pv2, float ppc2, float ppv2,
@@ -335,6 +411,15 @@ public class FernanGym1 {
         System.out.println("Plazas comunes (" + dpc3 + "): " + pc3 + " | Precio: " + ppc3 + "\nPlazas VIP (" + dpv3 + "): " + pv3 + " | Precio: " + ppv3);
     }
 
+    /**
+     * Método principal que inicia la aplicación FernanGym.
+     * Gestiona el bucle de autenticación y redirige a cada usuario a su menú
+     * correspondiente (Socio 1, Socio 2, Entrenador o Administrador).
+     *
+     * @author Raúl Gómez Vera
+     * @author Rubén Jiménez
+     * @param args Argumentos de línea de comandos.
+     */
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
 
