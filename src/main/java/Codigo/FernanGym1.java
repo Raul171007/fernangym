@@ -29,14 +29,14 @@ public class FernanGym1 {
     /** Número de intentos de inicio de sesión restantes para el entrenador. */
     public static int intentosEntrenador = 3;
 
-    /** Nombre de usuario del primer socio. */
-    public static String userSocio1 = "Socio1";
-    /** Contraseña del primer socio. */
-    public static String passSocio1 = "Socio1";
-    /** Indica si la cuenta del primer socio se encuentra bloqueada. */
-    public static boolean bloqueadoSocio1 = false;
-    /** Número de intentos de inicio de sesión restantes para el primer socio. */
-    public static int intentosSocio1 = 3;
+    /** Nombre de usuario del primer socio (en array). */
+    public static String[] userSocio1 = {"Socio1"};
+    /** Contraseña del primer socio (en array). */
+    public static String[] passSocio1 = {"Socio1"};
+    /** Indica si la cuenta del primer socio se encuentra bloqueada (en array). */
+    public static boolean[] bloqueadoSocio1 = {false};
+    /** Número de intentos de inicio de sesión restantes para el primer socio (en array). */
+    public static int[] intentosSocio1 = {3};
 
     /** Nombre de usuario del segundo socio. */
     public static String userSocio2 = "Socio2";
@@ -51,8 +51,8 @@ public class FernanGym1 {
     public static String emailAdmin = "rubynjl22x@gmail.com";
     /** Correo electrónico del entrenador para el envío del código OTP. */
     public static String emailEntrenador = "rubenjimenezlendinez00@gmail.com";
-    /** Correo electrónico del socio 1 para el envío del código OTP. */
-    public static String emailSocio1 = "raulgomezvera8@gmail.com";
+    /** Correo electrónico del socio 1 para el envío del código OTP (en array). */
+    public static String[] emailSocio1 = {"raulgomezvera8@gmail.com"};
     /** Correo electrónico del socio 2 para el envío del código OTP. */
     public static String emailSocio2 = "raulgomezvera8@gmail.com";
 
@@ -125,25 +125,25 @@ public class FernanGym1 {
                 }
                 return -1;
             }
-        } else if (userEntrada.equals(userSocio1)) {
-            if (bloqueadoSocio1) {
+        } else if (userEntrada.equals(userSocio1[0])) {
+            if (bloqueadoSocio1[0]) {
                 System.out.println("\nUsuario Socio 1 bloqueado. Contacte con el administrador.\n");
                 return -2;
             }
-            if (passEntrada.equals(passSocio1)) {
-                if (verificarDobleFactor(emailSocio1, s)) {
-                    intentosSocio1 = 3;
+            if (passEntrada.equals(passSocio1[0])) {
+                if (verificarDobleFactor(emailSocio1[0], s)) {
+                    intentosSocio1[0] = 3;
                     System.out.println("\nBienvenido Socio.");
                     return 1;
                 }
                 return -1;
             } else {
-                intentosSocio1--;
-                if (intentosSocio1 <= 0) {
-                    bloqueadoSocio1 = true;
+                intentosSocio1[0]--;
+                if (intentosSocio1[0] <= 0) {
+                    bloqueadoSocio1[0] = true;
                     System.out.println("\nHas fallado 3 veces. El usuario Socio 1 ha sido bloqueado.\n");
                 } else {
-                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosSocio1 + " intentos.\n");
+                    System.out.println("\nContraseña incorrecta. Te quedan " + intentosSocio1[0] + " intentos.\n");
                 }
                 return -1;
             }
@@ -476,15 +476,11 @@ public class FernanGym1 {
         float precioPlazasVipC3 = 0;
         boolean creadaPorEntrenadorC3 = false;
 
-        // Variables socio1
-        float saldoSocio1 = 100f;
-        String amigosSocio1 = "";
-        String nombreClase1Socio1 = "";
-        String tipoPlaza1Socio1 = "";
-        String nombreClase2Socio1 = "";
-        String tipoPlaza2Socio1 = "";
-        String nombreClase3Socio1 = "";
-        String tipoPlaza3Socio1 = "";
+        // Variables socio1 (en arrays)
+        float[] saldoSocio1 = {100f};
+        String[] amigosSocio1 = {""};
+        String[] clasesSocio1 = {"", "", ""};
+        String[] tiposPlazaSocio1 = {"", "", ""};
 
         // Variables socio2
         float saldoSocio2 = 100f;
@@ -517,165 +513,65 @@ public class FernanGym1 {
                 case 1 -> {
                     int menuSocio = 0;
                     do {
-                        mostrarMenuPrincipalSocio(saldoSocio1);
+                        mostrarMenuPrincipalSocio(saldoSocio1[0]);
                         menuSocio = s.nextInt();
 
                         switch (menuSocio) {
                             case 1 -> {
-                                mostrarMisClases(nombreClase1Socio1, tipoPlaza1Socio1, nombreClase2Socio1, tipoPlaza2Socio1, nombreClase3Socio1, tipoPlaza3Socio1);
+                                mostrarMisClases(clasesSocio1[0], tiposPlazaSocio1[0], clasesSocio1[1], tiposPlazaSocio1[1], clasesSocio1[2], tiposPlazaSocio1[2]);
                                 int cancelarClaseSocio1 = s.nextInt();
 
-                                switch (cancelarClaseSocio1) {
-                                    case 1 -> {
-                                        if (!nombreClase1Socio1.equals("")) {
-                                            if (nombreClase1Socio1.equals(nombreClase1)) {
-                                                inscritosClase1--;
-                                                if (tipoPlaza1Socio1.equals("Común")) {
-                                                    plazasComunesC1++;
-                                                    saldoSocio1 += precioPlazasComunesC1;
-                                                    saldoEntrenador -= precioPlazasComunesC1 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC1 * 0.1f;
-                                                } else {
-                                                    plazasVipC1++;
-                                                    saldoSocio1 += precioPlazasVipC1;
-                                                    saldoEntrenador -= precioPlazasVipC1 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC1 * 0.1f;
-                                                }
-                                            } else if (nombreClase1Socio1.equals(nombreClase2)) {
-                                                inscritosClase2--;
-                                                if (tipoPlaza1Socio1.equals("Común")) {
-                                                    plazasComunesC2++;
-                                                    saldoSocio1 += precioPlazasComunesC2;
-                                                    saldoEntrenador -= precioPlazasComunesC2 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC2 * 0.1f;
-                                                } else {
-                                                    plazasVipC2++;
-                                                    saldoSocio1 += precioPlazasVipC2;
-                                                    saldoEntrenador -= precioPlazasVipC2 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC2 * 0.1f;
-                                                }
-                                            } else if (nombreClase1Socio1.equals(nombreClase3)) {
-                                                inscritosClase3--;
-                                                if (tipoPlaza1Socio1.equals("Común")) {
-                                                    plazasComunesC3++;
-                                                    saldoSocio1 += precioPlazasComunesC3;
-                                                    saldoEntrenador -= precioPlazasComunesC3 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC3 * 0.1f;
-                                                } else {
-                                                    plazasVipC3++;
-                                                    saldoSocio1 += precioPlazasVipC3;
-                                                    saldoEntrenador -= precioPlazasVipC3 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC3 * 0.1f;
-                                                }
+                                if (cancelarClaseSocio1 >= 1 && cancelarClaseSocio1 <= 3) {
+                                    int pos = cancelarClaseSocio1 - 1;
+                                    if (!clasesSocio1[pos].equals("")) {
+                                        if (clasesSocio1[pos].equals(nombreClase1)) {
+                                            inscritosClase1--;
+                                            if (tiposPlazaSocio1[pos].equals("Común")) {
+                                                plazasComunesC1++;
+                                                saldoSocio1[0] += precioPlazasComunesC1;
+                                                saldoEntrenador -= precioPlazasComunesC1 * 0.9f;
+                                                saldoAdmin -= precioPlazasComunesC1 * 0.1f;
+                                            } else {
+                                                plazasVipC1++;
+                                                saldoSocio1[0] += precioPlazasVipC1;
+                                                saldoEntrenador -= precioPlazasVipC1 * 0.9f;
+                                                saldoAdmin -= precioPlazasVipC1 * 0.1f;
                                             }
-                                            nombreClase1Socio1 = "";
-                                            tipoPlaza1Socio1 = "";
-                                            System.out.println("Inscripción cancelada e importe devuelto.");
-                                        } else {
-                                            System.out.println("Ese hueco está vacío.");
-                                        }
-                                    }
-                                    case 2 -> {
-                                        if (!nombreClase2Socio1.equals("")) {
-                                            if (nombreClase2Socio1.equals(nombreClase1)) {
-                                                inscritosClase1--;
-                                                if (tipoPlaza2Socio1.equals("Común")) {
-                                                    plazasComunesC1++;
-                                                    saldoSocio1 += precioPlazasComunesC1;
-                                                    saldoEntrenador -= precioPlazasComunesC1 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC1 * 0.1f;
-                                                } else {
-                                                    plazasVipC1++;
-                                                    saldoSocio1 += precioPlazasVipC1;
-                                                    saldoEntrenador -= precioPlazasVipC1 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC1 * 0.1f;
-                                                }
-                                            } else if (nombreClase2Socio1.equals(nombreClase2)) {
-                                                inscritosClase2--;
-                                                if (tipoPlaza2Socio1.equals("Común")) {
-                                                    plazasComunesC2++;
-                                                    saldoSocio1 += precioPlazasComunesC2;
-                                                    saldoEntrenador -= precioPlazasComunesC2 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC2 * 0.1f;
-                                                } else {
-                                                    plazasVipC2++;
-                                                    saldoSocio1 += precioPlazasVipC2;
-                                                    saldoEntrenador -= precioPlazasVipC2 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC2 * 0.1f;
-                                                }
-                                            } else if (nombreClase2Socio1.equals(nombreClase3)) {
-                                                inscritosClase3--;
-                                                if (tipoPlaza2Socio1.equals("Común")) {
-                                                    plazasComunesC3++;
-                                                    saldoSocio1 += precioPlazasComunesC3;
-                                                    saldoEntrenador -= precioPlazasComunesC3 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC3 * 0.1f;
-                                                } else {
-                                                    plazasVipC3++;
-                                                    saldoSocio1 += precioPlazasVipC3;
-                                                    saldoEntrenador -= precioPlazasVipC3 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC3 * 0.1f;
-                                                }
+                                        } else if (clasesSocio1[pos].equals(nombreClase2)) {
+                                            inscritosClase2--;
+                                            if (tiposPlazaSocio1[pos].equals("Común")) {
+                                                plazasComunesC2++;
+                                                saldoSocio1[0] += precioPlazasComunesC2;
+                                                saldoEntrenador -= precioPlazasComunesC2 * 0.9f;
+                                                saldoAdmin -= precioPlazasComunesC2 * 0.1f;
+                                            } else {
+                                                plazasVipC2++;
+                                                saldoSocio1[0] += precioPlazasVipC2;
+                                                saldoEntrenador -= precioPlazasVipC2 * 0.9f;
+                                                saldoAdmin -= precioPlazasVipC2 * 0.1f;
                                             }
-                                            nombreClase2Socio1 = "";
-                                            tipoPlaza2Socio1 = "";
-                                            System.out.println("Inscripción cancelada e importe devuelto.");
-                                        } else {
-                                            System.out.println("Ese hueco está vacío.");
-                                        }
-                                    }
-                                    case 3 -> {
-                                        if (!nombreClase3Socio1.equals("")) {
-                                            if (nombreClase3Socio1.equals(nombreClase1)) {
-                                                inscritosClase1--;
-                                                if (tipoPlaza3Socio1.equals("Común")) {
-                                                    plazasComunesC1++;
-                                                    saldoSocio1 += precioPlazasComunesC1;
-                                                    saldoEntrenador -= precioPlazasComunesC1 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC1 * 0.1f;
-                                                } else {
-                                                    plazasVipC1++;
-                                                    saldoSocio1 += precioPlazasVipC1;
-                                                    saldoEntrenador -= precioPlazasVipC1 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC1 * 0.1f;
-                                                }
-                                            } else if (nombreClase3Socio1.equals(nombreClase2)) {
-                                                inscritosClase2--;
-                                                if (tipoPlaza3Socio1.equals("Común")) {
-                                                    plazasComunesC2++;
-                                                    saldoSocio1 += precioPlazasComunesC2;
-                                                    saldoEntrenador -= precioPlazasComunesC2 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC2 * 0.1f;
-                                                } else {
-                                                    plazasVipC2++;
-                                                    saldoSocio1 += precioPlazasVipC2;
-                                                    saldoEntrenador -= precioPlazasVipC2 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC2 * 0.1f;
-                                                }
-                                            } else if (nombreClase3Socio1.equals(nombreClase3)) {
-                                                inscritosClase3--;
-                                                if (tipoPlaza3Socio1.equals("Común")) {
-                                                    plazasComunesC3++;
-                                                    saldoSocio1 += precioPlazasComunesC3;
-                                                    saldoEntrenador -= precioPlazasComunesC3 * 0.9f;
-                                                    saldoAdmin -= precioPlazasComunesC3 * 0.1f;
-                                                } else {
-                                                    plazasVipC3++;
-                                                    saldoSocio1 += precioPlazasVipC3;
-                                                    saldoEntrenador -= precioPlazasVipC3 * 0.9f;
-                                                    saldoAdmin -= precioPlazasVipC3 * 0.1f;
-                                                }
+                                        } else if (clasesSocio1[pos].equals(nombreClase3)) {
+                                            inscritosClase3--;
+                                            if (tiposPlazaSocio1[pos].equals("Común")) {
+                                                plazasComunesC3++;
+                                                saldoSocio1[0] += precioPlazasComunesC3;
+                                                saldoEntrenador -= precioPlazasComunesC3 * 0.9f;
+                                                saldoAdmin -= precioPlazasComunesC3 * 0.1f;
+                                            } else {
+                                                plazasVipC3++;
+                                                saldoSocio1[0] += precioPlazasVipC3;
+                                                saldoEntrenador -= precioPlazasVipC3 * 0.9f;
+                                                saldoAdmin -= precioPlazasVipC3 * 0.1f;
                                             }
-                                            nombreClase3Socio1 = "";
-                                            tipoPlaza3Socio1 = "";
-                                            System.out.println("Inscripción cancelada e importe devuelto.");
-                                        } else {
-                                            System.out.println("Ese hueco está vacío.");
                                         }
+                                        clasesSocio1[pos] = "";
+                                        tiposPlazaSocio1[pos] = "";
+                                        System.out.println("Inscripción cancelada e importe devuelto.");
+                                    } else {
+                                        System.out.println("Ese hueco está vacío.");
                                     }
-                                    case 4 -> {
-                                    }
-                                    default -> System.out.println("La clase no existe.");
+                                } else if (cancelarClaseSocio1 != 4) {
+                                    System.out.println("La clase no existe.");
                                 }
                             }
                             case 2 -> {
@@ -694,48 +590,48 @@ public class FernanGym1 {
                                         case 1 -> {
                                             if (nombreClase1.equals("")) {
                                                 System.out.println("Esta clase aún no ha sido creada.");
-                                            } else if (nombreClase1Socio1.equals(nombreClase1) || nombreClase2Socio1.equals(nombreClase1) || nombreClase3Socio1.equals(nombreClase1)) {
+                                            } else if (clasesSocio1[0].equals(nombreClase1) || clasesSocio1[1].equals(nombreClase1) || clasesSocio1[2].equals(nombreClase1)) {
                                                 System.out.println("Ya estás inscrito en esta clase.");
                                             } else if (inscritosClase1 >= aforoClase1) {
                                                 System.out.println("La clase está completa.");
                                             } else {
                                                 System.out.println("Elige tipo de plaza: 1. Común (" + precioPlazasComunesC1 + "€) | 2. VIP (" + precioPlazasVipC1 + "€)");
                                                 int tipoPlaza = s.nextInt();
-                                                if (tipoPlaza == 1 && plazasComunesC1 > 0 && saldoSocio1 >= precioPlazasComunesC1) {
-                                                    if (nombreClase1Socio1.equals("")) {
-                                                        nombreClase1Socio1 = nombreClase1;
-                                                        tipoPlaza1Socio1 = "Común";
-                                                    } else if (nombreClase2Socio1.equals("")) {
-                                                        nombreClase2Socio1 = nombreClase1;
-                                                        tipoPlaza2Socio1 = "Común";
-                                                    } else if (nombreClase3Socio1.equals("")) {
-                                                        nombreClase3Socio1 = nombreClase1;
-                                                        tipoPlaza3Socio1 = "Común";
-                                                    } else {
+                                                if (tipoPlaza == 1 && plazasComunesC1 > 0 && saldoSocio1[0] >= precioPlazasComunesC1) {
+                                                    int hueco = -1;
+                                                    for (int i = 0; i < clasesSocio1.length; i++) {
+                                                        if (clasesSocio1[i].equals("")) {
+                                                            hueco = i;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (hueco == -1) {
                                                         System.out.println("Ya tienes el máximo de 3 clases.");
                                                         break;
                                                     }
-                                                    saldoSocio1 -= precioPlazasComunesC1;
+                                                    clasesSocio1[hueco] = nombreClase1;
+                                                    tiposPlazaSocio1[hueco] = "Común";
+                                                    saldoSocio1[0] -= precioPlazasComunesC1;
                                                     saldoEntrenador += precioPlazasComunesC1 * 0.9f;
                                                     saldoAdmin += precioPlazasComunesC1 * 0.1f;
                                                     plazasComunesC1--;
                                                     inscritosClase1++;
                                                     System.out.println("Inscripción realizada en plaza Común.");
-                                                } else if (tipoPlaza == 2 && plazasVipC1 > 0 && saldoSocio1 >= precioPlazasVipC1) {
-                                                    if (nombreClase1Socio1.equals("")) {
-                                                        nombreClase1Socio1 = nombreClase1;
-                                                        tipoPlaza1Socio1 = "VIP";
-                                                    } else if (nombreClase2Socio1.equals("")) {
-                                                        nombreClase2Socio1 = nombreClase1;
-                                                        tipoPlaza2Socio1 = "VIP";
-                                                    } else if (nombreClase3Socio1.equals("")) {
-                                                        nombreClase3Socio1 = nombreClase1;
-                                                        tipoPlaza3Socio1 = "VIP";
-                                                    } else {
+                                                } else if (tipoPlaza == 2 && plazasVipC1 > 0 && saldoSocio1[0] >= precioPlazasVipC1) {
+                                                    int hueco = -1;
+                                                    for (int i = 0; i < clasesSocio1.length; i++) {
+                                                        if (clasesSocio1[i].equals("")) {
+                                                            hueco = i;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (hueco == -1) {
                                                         System.out.println("Ya tienes el máximo de 3 clases.");
                                                         break;
                                                     }
-                                                    saldoSocio1 -= precioPlazasVipC1;
+                                                    clasesSocio1[hueco] = nombreClase1;
+                                                    tiposPlazaSocio1[hueco] = "VIP";
+                                                    saldoSocio1[0] -= precioPlazasVipC1;
                                                     saldoEntrenador += precioPlazasVipC1 * 0.9f;
                                                     saldoAdmin += precioPlazasVipC1 * 0.1f;
                                                     plazasVipC1--;
@@ -749,48 +645,48 @@ public class FernanGym1 {
                                         case 2 -> {
                                             if (nombreClase2.equals("")) {
                                                 System.out.println("Esta clase aún no ha sido creada.");
-                                            } else if (nombreClase1Socio1.equals(nombreClase2) || nombreClase2Socio1.equals(nombreClase2) || nombreClase3Socio1.equals(nombreClase2)) {
+                                            } else if (clasesSocio1[0].equals(nombreClase2) || clasesSocio1[1].equals(nombreClase2) || clasesSocio1[2].equals(nombreClase2)) {
                                                 System.out.println("Ya estás inscrito en esta clase.");
                                             } else if (inscritosClase2 >= aforoClase2) {
                                                 System.out.println("La clase está completa.");
                                             } else {
                                                 System.out.println("Elige tipo de plaza: 1. Común (" + precioPlazasComunesC2 + "€) | 2. VIP (" + precioPlazasVipC2 + "€)");
                                                 int tipoPlaza = s.nextInt();
-                                                if (tipoPlaza == 1 && plazasComunesC2 > 0 && saldoSocio1 >= precioPlazasComunesC2) {
-                                                    if (nombreClase1Socio1.equals("")) {
-                                                        nombreClase1Socio1 = nombreClase2;
-                                                        tipoPlaza1Socio1 = "Común";
-                                                    } else if (nombreClase2Socio1.equals("")) {
-                                                        nombreClase2Socio1 = nombreClase2;
-                                                        tipoPlaza2Socio1 = "Común";
-                                                    } else if (nombreClase3Socio1.equals("")) {
-                                                        nombreClase3Socio1 = nombreClase2;
-                                                        tipoPlaza3Socio1 = "Común";
-                                                    } else {
+                                                if (tipoPlaza == 1 && plazasComunesC2 > 0 && saldoSocio1[0] >= precioPlazasComunesC2) {
+                                                    int hueco = -1;
+                                                    for (int i = 0; i < clasesSocio1.length; i++) {
+                                                        if (clasesSocio1[i].equals("")) {
+                                                            hueco = i;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (hueco == -1) {
                                                         System.out.println("Ya tienes el máximo de 3 clases.");
                                                         break;
                                                     }
-                                                    saldoSocio1 -= precioPlazasComunesC2;
+                                                    clasesSocio1[hueco] = nombreClase2;
+                                                    tiposPlazaSocio1[hueco] = "Común";
+                                                    saldoSocio1[0] -= precioPlazasComunesC2;
                                                     saldoEntrenador += precioPlazasComunesC2 * 0.9f;
                                                     saldoAdmin += precioPlazasComunesC2 * 0.1f;
                                                     plazasComunesC2--;
                                                     inscritosClase2++;
                                                     System.out.println("Inscripción realizada en plaza Común.");
-                                                } else if (tipoPlaza == 2 && plazasVipC2 > 0 && saldoSocio1 >= precioPlazasVipC2) {
-                                                    if (nombreClase1Socio1.equals("")) {
-                                                        nombreClase1Socio1 = nombreClase2;
-                                                        tipoPlaza1Socio1 = "VIP";
-                                                    } else if (nombreClase2Socio1.equals("")) {
-                                                        nombreClase2Socio1 = nombreClase2;
-                                                        tipoPlaza2Socio1 = "VIP";
-                                                    } else if (nombreClase3Socio1.equals("")) {
-                                                        nombreClase3Socio1 = nombreClase2;
-                                                        tipoPlaza3Socio1 = "VIP";
-                                                    } else {
+                                                } else if (tipoPlaza == 2 && plazasVipC2 > 0 && saldoSocio1[0] >= precioPlazasVipC2) {
+                                                    int hueco = -1;
+                                                    for (int i = 0; i < clasesSocio1.length; i++) {
+                                                        if (clasesSocio1[i].equals("")) {
+                                                            hueco = i;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (hueco == -1) {
                                                         System.out.println("Ya tienes el máximo de 3 clases.");
                                                         break;
                                                     }
-                                                    saldoSocio1 -= precioPlazasVipC2;
+                                                    clasesSocio1[hueco] = nombreClase2;
+                                                    tiposPlazaSocio1[hueco] = "VIP";
+                                                    saldoSocio1[0] -= precioPlazasVipC2;
                                                     saldoEntrenador += precioPlazasVipC2 * 0.9f;
                                                     saldoAdmin += precioPlazasVipC2 * 0.1f;
                                                     plazasVipC2--;
@@ -804,48 +700,48 @@ public class FernanGym1 {
                                         case 3 -> {
                                             if (nombreClase3.equals("")) {
                                                 System.out.println("Esta clase aún no ha sido creada.");
-                                            } else if (nombreClase1Socio1.equals(nombreClase3) || nombreClase2Socio1.equals(nombreClase3) || nombreClase3Socio1.equals(nombreClase3)) {
+                                            } else if (clasesSocio1[0].equals(nombreClase3) || clasesSocio1[1].equals(nombreClase3) || clasesSocio1[2].equals(nombreClase3)) {
                                                 System.out.println("Ya estás inscrito en esta clase.");
                                             } else if (inscritosClase3 >= aforoClase3) {
                                                 System.out.println("La clase está completa.");
                                             } else {
                                                 System.out.println("Elige tipo de plaza: 1. Común (" + precioPlazasComunesC3 + "€) | 2. VIP (" + precioPlazasVipC3 + "€)");
                                                 int tipoPlaza = s.nextInt();
-                                                if (tipoPlaza == 1 && plazasComunesC3 > 0 && saldoSocio1 >= precioPlazasComunesC3) {
-                                                    if (nombreClase1Socio1.equals("")) {
-                                                        nombreClase1Socio1 = nombreClase3;
-                                                        tipoPlaza1Socio1 = "Común";
-                                                    } else if (nombreClase2Socio1.equals("")) {
-                                                        nombreClase2Socio1 = nombreClase3;
-                                                        tipoPlaza2Socio1 = "Común";
-                                                    } else if (nombreClase3Socio1.equals("")) {
-                                                        nombreClase3Socio1 = nombreClase3;
-                                                        tipoPlaza3Socio1 = "Común";
-                                                    } else {
+                                                if (tipoPlaza == 1 && plazasComunesC3 > 0 && saldoSocio1[0] >= precioPlazasComunesC3) {
+                                                    int hueco = -1;
+                                                    for (int i = 0; i < clasesSocio1.length; i++) {
+                                                        if (clasesSocio1[i].equals("")) {
+                                                            hueco = i;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (hueco == -1) {
                                                         System.out.println("Ya tienes el máximo de 3 clases.");
                                                         break;
                                                     }
-                                                    saldoSocio1 -= precioPlazasComunesC3;
+                                                    clasesSocio1[hueco] = nombreClase3;
+                                                    tiposPlazaSocio1[hueco] = "Común";
+                                                    saldoSocio1[0] -= precioPlazasComunesC3;
                                                     saldoEntrenador += precioPlazasComunesC3 * 0.9f;
                                                     saldoAdmin += precioPlazasComunesC3 * 0.1f;
                                                     plazasComunesC3--;
                                                     inscritosClase3++;
                                                     System.out.println("Inscripción realizada en plaza Común.");
-                                                } else if (tipoPlaza == 2 && plazasVipC3 > 0 && saldoSocio1 >= precioPlazasVipC3) {
-                                                    if (nombreClase1Socio1.equals("")) {
-                                                        nombreClase1Socio1 = nombreClase3;
-                                                        tipoPlaza1Socio1 = "VIP";
-                                                    } else if (nombreClase2Socio1.equals("")) {
-                                                        nombreClase2Socio1 = nombreClase3;
-                                                        tipoPlaza2Socio1 = "VIP";
-                                                    } else if (nombreClase3Socio1.equals("")) {
-                                                        nombreClase3Socio1 = nombreClase3;
-                                                        tipoPlaza3Socio1 = "VIP";
-                                                    } else {
+                                                } else if (tipoPlaza == 2 && plazasVipC3 > 0 && saldoSocio1[0] >= precioPlazasVipC3) {
+                                                    int hueco = -1;
+                                                    for (int i = 0; i < clasesSocio1.length; i++) {
+                                                        if (clasesSocio1[i].equals("")) {
+                                                            hueco = i;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (hueco == -1) {
                                                         System.out.println("Ya tienes el máximo de 3 clases.");
                                                         break;
                                                     }
-                                                    saldoSocio1 -= precioPlazasVipC3;
+                                                    clasesSocio1[hueco] = nombreClase3;
+                                                    tiposPlazaSocio1[hueco] = "VIP";
+                                                    saldoSocio1[0] -= precioPlazasVipC3;
                                                     saldoEntrenador += precioPlazasVipC3 * 0.9f;
                                                     saldoAdmin += precioPlazasVipC3 * 0.1f;
                                                     plazasVipC3--;
@@ -862,17 +758,17 @@ public class FernanGym1 {
                                     }
                                 } while (menuClasesSocio1 != 4);
                             }
-                            case 3 -> saldoSocio1 = gestionarCartera(saldoSocio1, s);
-                            case 4 -> amigosSocio1 = gestionarAmigos(amigosSocio1, s);
+                            case 3 -> saldoSocio1[0] = gestionarCartera(saldoSocio1[0], s);
+                            case 4 -> amigosSocio1[0] = gestionarAmigos(amigosSocio1[0], s);
                             case 5 -> {
                                 System.out.println("---Configuración---");
                                 System.out.println("Introduce tu contraseña actual para continuar: ");
                                 String passActual = s.next();
-                                if (passActual.equals(passSocio1)) {
+                                if (passActual.equals(passSocio1[0])) {
                                     System.out.println("Introduce el nuevo nombre de usuario: ");
-                                    userSocio1 = s.next();
+                                    userSocio1[0] = s.next();
                                     System.out.println("Introduce la nueva contraseña: ");
-                                    passSocio1 = s.next();
+                                    passSocio1[0] = s.next();
                                     System.out.println("Datos actualizados correctamente.");
                                 } else {
                                     System.out.println("Contraseña actual incorrecta.");
@@ -1518,7 +1414,7 @@ public class FernanGym1 {
                                 do {
                                     System.out.println("---Gestión de usuarios---");
                                     System.out.println("1. Entrenador (" + userEntrenador + ") - " + (bloqueadoEntrenador ? "BLOQUEADO" : "Activo"));
-                                    System.out.println("2. Socio 1 (" + userSocio1 + ") - " + (bloqueadoSocio1 ? "BLOQUEADO" : "Activo"));
+                                    System.out.println("2. Socio 1 (" + userSocio1[0] + ") - " + (bloqueadoSocio1[0] ? "BLOQUEADO" : "Activo"));
                                     System.out.println("3. Socio 2 (" + userSocio2 + ") - " + (bloqueadoSocio2 ? "BLOQUEADO" : "Activo"));
                                     System.out.println("4. Salir");
                                     menuUsuariosAdmin = s.nextInt();
@@ -1545,13 +1441,13 @@ public class FernanGym1 {
                                             int op = s.nextInt();
                                             if (op == 1) {
                                                 System.out.println("Introduce el nuevo nombre de usuario del Socio 1: ");
-                                                userSocio1 = s.next();
+                                                userSocio1[0] = s.next();
                                                 System.out.println("Introduce la nueva contraseña del Socio 1: ");
-                                                passSocio1 = s.next();
+                                                passSocio1[0] = s.next();
                                             } else if (op == 2) {
-                                                bloqueadoSocio1 = !bloqueadoSocio1;
-                                                if (!bloqueadoSocio1) {
-                                                    intentosSocio1 = 3;
+                                                bloqueadoSocio1[0] = !bloqueadoSocio1[0];
+                                                if (!bloqueadoSocio1[0]) {
+                                                    intentosSocio1[0] = 3;
                                                 }
                                                 System.out.println("Estado del Socio 1 actualizado.");
                                             }
