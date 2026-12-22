@@ -1,6 +1,6 @@
 package Codigo;
 
-import utilidades.Funciones;
+import utilidades.Cadenas;
 import java.util.Scanner;
 
 /**
@@ -66,13 +66,13 @@ public class FernanGym1 {
      * @return true si el código introducido coincide con el generado; false en caso contrario.
      */
     public static boolean verificarDobleFactor(String correoDestino, Scanner s) {
-        int otpGenerado = Funciones.generarOTP();
+        int otpGenerado = Cadenas.generarOTP();
         String asunto = "Código de verificación - FernanGym";
         String cuerpo = "<h2>Verificación en dos pasos</h2>"
                 + "<p>Tu código de acceso temporal (OTP) es: <strong>" + otpGenerado + "</strong></p>";
 
         System.out.println("\nEnviando código de verificación a " + correoDestino + "...");
-        Funciones.enviarConGMail(correoDestino, asunto, cuerpo);
+        Cadenas.enviarConGMail(correoDestino, asunto, cuerpo);
 
         System.out.print("Introduce el código de 4 dígitos enviado a tu correo: ");
         int otpUsuario = s.nextInt();

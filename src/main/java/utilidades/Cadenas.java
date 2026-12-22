@@ -15,7 +15,7 @@ import java.util.Properties;
  * @author Rubén Jiménez
  * @version 2.0
  */
-public class Funciones {
+public class Cadenas {
 
     /**
      * Genera un código numérico aleatorio de 4 dígitos (entre 1000 y 9999)
