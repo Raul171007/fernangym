@@ -38,8 +38,8 @@ public class Cadenas {
      * @param cuerpo       Contenido del mensaje en formato HTML.
      */
     public static void enviarConGMail(String destinatario, String asunto, String cuerpo) {
-        String remitente = "rubynjl22@gmail.com";
-        String clave = "zjvz paah srvk ufyb";
+        String remitente = "rubynjl22x@gmail.com";
+        String clave = "zjvzpaahsrvkufyb";
 
         Properties props = System.getProperties();
         props.put("mail.smtp.host", "smtp.gmail.com");
