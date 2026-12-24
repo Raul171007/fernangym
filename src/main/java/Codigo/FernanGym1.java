@@ -5,9 +5,10 @@ import java.util.Scanner;
 
 /**
  * Clase principal de la aplicación de gestión de gimnasio FernanGym.
- * Implementa el sistema de acceso con doble factor (OTP), control de bloqueos
- * por intentos fallidos, gestión de usuarios (hasta 10) y clases (hasta 20)
- * en arrays estáticos, inscripciones con hasta 3 tipos de plaza y cartera digital.
+ * Implementa el sistema de acceso con doble factor (OTP), registro de nuevos
+ * socios con verificación por token, control de bloqueos por intentos fallidos,
+ * gestión de usuarios (hasta 10) y clases (hasta 20) en arrays estáticos,
+ * inscripciones con hasta 3 tipos de plaza y cartera digital.
  *
  * @author Raúl Gómez Vera
  * @author Rubén Jiménez
@@ -151,6 +152,60 @@ public class FernanGym1 {
         } else {
             System.out.println("\nCódigo OTP incorrecto. Acceso denegado.\n");
             return false;
+        }
+    }
+
+    /**
+     * Registra un nuevo Socio en el primer hueco libre del array de usuarios,
+     * verificando su correo electrónico mediante un token OTP de 4 dígitos.
+     */
+    public static void registrarUsuario(Scanner s) {
+        int hueco = -1;
+        for (int i = 0; i < MAX_USUARIOS; i++) {
+            if (usuarios[i] == null) {
+                hueco = i;
+                break;
+            }
+        }
+
+        if (hueco == -1) {
+            System.out.println("\nNo se pueden registrar más usuarios (límite alcanzado).\n");
+            return;
+        }
+
+        System.out.println("\n--- Registro de nuevo Socio ---");
+        System.out.print("Introduce tu correo electrónico: ");
+        String nuevoCorreo = s.next();
+
+        if (!nuevoCorreo.contains("@") || !nuevoCorreo.contains(".")) {
+            System.out.println("Correo electrónico no válido.\n");
+            return;
+        }
+
+        System.out.print("Introduce tu nombre de usuario: ");
+        String nuevoUser = s.next();
+
+        for (int i = 0; i < MAX_USUARIOS; i++) {
+            if (usuarios[i] != null && usuarios[i].equalsIgnoreCase(nuevoUser)) {
+                System.out.println("Ese nombre de usuario ya está en uso.\n");
+                return;
+            }
+        }
+
+        System.out.print("Introduce tu contraseña: ");
+        String nuevaPass = s.next();
+
+        if (verificarDobleFactor(nuevoCorreo, s)) {
+            usuarios[hueco] = nuevoUser;
+            passwords[hueco] = nuevaPass;
+            correos[hueco] = nuevoCorreo;
+            roles[hueco] = "Socio";
+            bloqueados[hueco] = false;
+            intentos[hueco] = 3;
+            saldos[hueco] = 0f;
+            System.out.println("\nRegistro completado con éxito. Ya puedes iniciar sesión.\n");
+        } else {
+            System.out.println("No se ha podido completar el registro.\n");
         }
     }
 
@@ -396,10 +451,29 @@ public class FernanGym1 {
         inicializarClases();
 
         int validacion = -1;
+        int opcionInicio = -1;
         String userEntrada = "";
         String passEntrada = "";
 
         do {
+            System.out.println("=== FERNANGYM ===");
+            System.out.println("1. Iniciar sesión");
+            System.out.println("2. Registrarse");
+            System.out.println("0. Salir");
+            System.out.print("Elige una opción: ");
+            opcionInicio = s.nextInt();
+
+            if (opcionInicio == 2) {
+                registrarUsuario(s);
+                continue;
+            } else if (opcionInicio == 0) {
+                System.out.println("Saliendo de FernanGym...");
+                break;
+            } else if (opcionInicio != 1) {
+                System.out.println("Opción no válida.\n");
+                continue;
+            }
+
             System.out.println("Introduzca su usuario: ");
             userEntrada = s.next();
             System.out.println("Introduzca su contraseña: ");
@@ -668,6 +742,6 @@ public class FernanGym1 {
             }
             validacion = -1;
 
-        } while (validacion == -1);
+        } while (opcionInicio != 0);
     }
 }
