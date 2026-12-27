@@ -156,8 +156,9 @@ public class FernanGym1 {
     }
 
     /**
-     * Registra un nuevo Socio en el primer hueco libre del array de usuarios,
-     * verificando su correo electrónico mediante un token OTP de 4 dígitos.
+     * Registra un nuevo Socio o Entrenador en el primer hueco libre del array de usuarios,
+     * validando la fortaleza de la contraseña y verificando su correo electrónico
+     * mediante un token OTP de 4 dígitos.
      */
     public static void registrarUsuario(Scanner s) {
         int hueco = -1;
@@ -173,7 +174,21 @@ public class FernanGym1 {
             return;
         }
 
-        System.out.println("\n--- Registro de nuevo Socio ---");
+        System.out.println("\n--- Registro de nuevo usuario ---");
+        int opcionRol = 0;
+        do {
+            System.out.println("¿Qué tipo de cuenta quieres crear?");
+            System.out.println("1. Socio");
+            System.out.println("2. Entrenador");
+            System.out.print("Elige una opción: ");
+            opcionRol = s.nextInt();
+            if (opcionRol != 1 && opcionRol != 2) {
+                System.out.println("Opción no válida. Introduce 1 o 2.");
+            }
+        } while (opcionRol != 1 && opcionRol != 2);
+
+        String nuevoRol = (opcionRol == 1) ? "Socio" : "Entrenador";
+
         System.out.print("Introduce tu correo electrónico: ");
         String nuevoCorreo = s.next();
 
@@ -192,18 +207,35 @@ public class FernanGym1 {
             }
         }
 
-        System.out.print("Introduce tu contraseña: ");
-        String nuevaPass = s.next();
+        String nuevaPass = "";
+        String passConfirm = "";
+        boolean passValida = false;
+
+        do {
+            System.out.print("Introduce tu contraseña (mín. 8 car., mayús, minús, número y símbolo): ");
+            nuevaPass = s.next();
+            if (!Cadenas.esContrasenaFuerte(nuevaPass)) {
+                System.out.println("La contraseña no es suficientemente fuerte. Inténtalo de nuevo.");
+                continue;
+            }
+            System.out.print("Repite tu contraseña: ");
+            passConfirm = s.next();
+            if (!Cadenas.contrasenasIguales(nuevaPass, passConfirm)) {
+                System.out.println("Las contraseñas no coinciden. Inténtalo de nuevo.");
+            } else {
+                passValida = true;
+            }
+        } while (!passValida);
 
         if (verificarDobleFactor(nuevoCorreo, s)) {
             usuarios[hueco] = nuevoUser;
             passwords[hueco] = nuevaPass;
             correos[hueco] = nuevoCorreo;
-            roles[hueco] = "Socio";
+            roles[hueco] = nuevoRol;
             bloqueados[hueco] = false;
             intentos[hueco] = 3;
             saldos[hueco] = 0f;
-            System.out.println("\nRegistro completado con éxito. Ya puedes iniciar sesión.\n");
+            System.out.println("\nRegistro como " + nuevoRol + " completado con éxito. Ya puedes iniciar sesión.\n");
         } else {
             System.out.println("No se ha podido completar el registro.\n");
         }
@@ -386,14 +418,32 @@ public class FernanGym1 {
     }
 
     /**
-     * Permite crear o modificar una clase en la posición indicada del array.
+     * Permite crear o modificar una clase en la posición indicada del array,
+     * validando la longitud del título (5-50) y de la descripción (20-500) con Cadenas.java.
      */
     public static void editarClase(int idx, boolean esEntrenador, Scanner s) {
         s.nextLine();
-        System.out.println("Nombre: ");
-        nombresClases[idx] = s.nextLine();
-        System.out.println("Descripción: ");
-        descripcionesClases[idx] = s.nextLine();
+
+        String titulo;
+        do {
+            System.out.println("Nombre (entre 5 y 50 caracteres): ");
+            titulo = s.nextLine();
+            if (!Cadenas.longitudValida(titulo, 5, 50)) {
+                System.out.println("Error: el título debe tener entre 5 y 50 caracteres.");
+            }
+        } while (!Cadenas.longitudValida(titulo, 5, 50));
+        nombresClases[idx] = titulo;
+
+        String descripcion;
+        do {
+            System.out.println("Descripción (entre 20 y 500 caracteres): ");
+            descripcion = s.nextLine();
+            if (!Cadenas.longitudValida(descripcion, 20, 500)) {
+                System.out.println("Error: la descripción debe tener entre 20 y 500 caracteres.");
+            }
+        } while (!Cadenas.longitudValida(descripcion, 20, 500));
+        descripcionesClases[idx] = descripcion;
+
         System.out.println("Categoría: ");
         categoriasClases[idx] = s.nextLine();
         System.out.println("Fecha: ");
